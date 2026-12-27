@@ -1,0 +1,5 @@
+   text	   data	    bss	    dec	    hex	filename
+  17856	    144	    167	  18167	   46f7	../build/uno/exampleBalance.elf
+  22730	    252	      9	  22991	   59cf	../build/uno/exampleCapacity.elf
+  31152	    184	    489	  31825	   7c51	../build/uno/exampleCommission.elf
+  22520	    296	      9	  22825	   5929	../build/uno/exampleLoaded.elf

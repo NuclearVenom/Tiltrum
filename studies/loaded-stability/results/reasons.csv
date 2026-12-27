@@ -1,0 +1,13 @@
+panel,reason,loads,would_pass,would_stop
+test,lever,581,1157,3
+test,limit,13,25,0
+test,mass,2812,5021,511
+test,none,2287,4568,2
+test,offset,7,14,0
+test,repeat,8,16,0
+test,settling,60,116,0
+gztest,lever,22,44,0
+gztest,limit,1,1,1
+gztest,mass,90,159,17
+gztest,none,66,130,2
+gztest,repeat,1,2,0

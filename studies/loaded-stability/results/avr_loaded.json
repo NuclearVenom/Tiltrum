@@ -1,0 +1,32 @@
+{
+  "name": "loaded",
+  "disarmedInferenceUs": [
+    15428.1875,
+    15709.75,
+    15447,
+    15610.375,
+    15878.8125,
+    15403.25
+  ],
+  "files": 6,
+  "samples": 38400,
+  "objectBytes": 296,
+  "stackObserved": 398,
+  "setupStackObserved": 374,
+  "medianUs": 923,
+  "p99Us": 1221.125,
+  "maxUs": 1438.375,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 0,
+    "2500": 0,
+    "3000": 0,
+    "3500": 0,
+    "4000": 8798
+  }
+}

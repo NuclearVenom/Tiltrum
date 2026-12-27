@@ -1,0 +1,3 @@
+UART passed unverified
+UART passed bad direction
+UART passed complete

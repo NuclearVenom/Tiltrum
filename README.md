@@ -4,6 +4,46 @@ This is a research controller for a two-wheel, side-by-side inverted pendulum wi
 
 Install the Tiltrum ZIP with the Arduino IDE's Add .ZIP Library option. The interface is C++11, using 32-bit IEEE floats, two's complement and arithmetic signed right shift.
 
+## New in 0.4.0 • Loaded stability and payload center of mass
+
+This experimental check estimates **upward height above the axle and signed forward displacement from it** in the upright robot frame. It does not estimate sideways displacement or track an arbitrary trajectory. For sliding cargo the reported offset is the final settled position. Repeat the same slide during both loaded phases. The model used compact simulated payloads, with little intrinsic pitch inertia. Distributed, deformable or liquid loads can give very different results.
+
+A successful check supports further supervised testing. Two accepted starts still crossed a physical stop in each simulator. A rejected weight or unknown condition must never be overridden to obtain a coordinate estimate. Use a rated catch fixture, independent hardware cutoff and a current limit. A zero motor command cannot catch the chassis. The replay sketch does not operate a robot.
+
+### Run the check
+
+Use a fresh `tw::LoadedCheck` for each proposed combination. Keep the source and integrity of your profile, mass measurements, radius, configuration and firmware under your control. A six-byte profile alone lacks the time history needed for this observer. In the separate example, the two unloaded checks must be repeated. During integrated commissioning, the observer can consume the same unloaded sensor records as the previous capacity assessment after that assessment succeeds. The simulator uses this shared history.
+
+1. While disarmed, call `session.begin(length, caps, kind, emptyG, loadG, radiusMM, verified)`. Use a validated `tw::Length`, the paired `tw::LoadLimits`, and either `tw::Cargo::Centered` or `tw::Cargo::Shifting`. Choose Shifting for a known off-center or sliding load. Class is supplied for the existing mass check. The observer receives no mounting coordinates. Supply empty mass including wheels and battery, rounded down, and payload mass rounded up. Use an externally measured wheel radius rounded to whole millimeters. Reject false. The test range is 452–18,480 g empty, 32–115 mm wheel radius, and an additional 15–80% of the empty mass within the previous limit. Smaller loads are outside the trained measurement range.
+2. Use the four stages below in order. Call `session.arm(stage, verified)` with the matching enum only when supported, oriented and ready to release. Reset sensor origins, encoder history, stale commands and motor state between phases. Begin at the indicated lean on the same clean, level reference surface. Use a full battery and verify motor, mount, traction and fixture state. Keep the robot restrained between independent releases. Install the measured cargo only after the two empty releases.
+3. During each active phase call `session.tick(th,w,v,x,z,yaw,healthy)` every 5 ms. See the six input definitions below. Apply the returned left and right demands only while `session.running()` and all independent interlocks agree. Any bad sample, deadline miss, lost interlock or stop must independently remove drive power and call `session.abort()`. The adapter owns timing, IMU fusion, freshness and motor shutdown. The last tick of any stage returns zero. Disarm immediately. Failures are sticky.
+4. At `tw::LoadedCheck::Disarm`, verify the motor is physically disabled, then call `session.finish(center, disarmed, verified)` once. It takes roughly 16 ms in emulation and must run outside the 200 Hz loop. Use the returned boolean and inspect `session.failure()`. False always means withhold, even when the diagnostic center is nonzero. The output `tw::Center` contains `up` and `forward` in meters and `body`, the estimated empty chassis first moment divided by total empty mass, also in meters.
+5. If both this test and separate hardware checks pass, retain the original length for `tw::SingleDrive`. Recheck every change in load, mount, battery, surface or deployed software timing. Do not use any example as an unattended motor controller. The original Balance sketch and the mass-only sizing harness do not enforce loaded verification.
+
+| Stage in tw::LoadedCheck | Lean | Samples | Stage after success |
+|---|---:|---:|---|
+| EmptyFront | +3.5° | 1,200 | WaitEmptyBack |
+| EmptyBack | −3.5° | 1,200 | WaitLoadedFront |
+| LoadedFront | +3.5° | 2,000 | WaitLoadedBack |
+| LoadedBack | −3.5° | 2,000 | Disarm |
+
+### Interpreting the decision
+
+`Limit` covers excessive motion or an invalid reading. `ReleaseAngle` indicates initial lean outside the narrow signed window. `Baseline`, `Settling` and `Inconsistent` indicate a failed empty reference, unsettled motion or disagreement between loaded directions. `ModelRange` means the inferred values failed plausibility checks. `Lever` means the estimated payload vertical moment was too large relative to the unloaded chassis. `Offset` means excessive equilibrium lean change. The remaining errors cover configuration, order, conditions, health, mass and cancellation. There is no automatic determination of surface or motor health.
+
+### Loaded example serial replay protocol
+
+On a 16 MHz ATmega328P the Loaded sketch polls UART0 at 250000 baud. All integers and binary32 floats are little-endian. Reset for each new run. Send one binary request and wait for a reply. Do not add line endings. Every reply ends with one reason byte and one stage byte, in that order, following the enum order in Loaded.h. Stage 9 is Disarm, 10 Passed and 11 Failed. The boolean fields below are single bytes, 1 for true.
+
+| Request | Reply before the two status bytes |
+|---|---|
+| L, 6 profile bytes, cargo byte (1 or 2), empty grams, load grams, radius mm (each uint16), verified | None |
+| A, stage byte (2, 4, 6 or 8), verified | None |
+| T, six float readings | Two float wheel commands |
+| P, disarmed, verified | Boolean pass, then forward, up and body floats |
+
+The serial example represents external status only for emulation. A real device needs independent sensors and a hardware disable circuit. See the study's avr/serial.cjs for a working binary replay client.
+
 ## Commission a single value
 
 Include Tiltrum.h and construct one tw::SingleCommission per attempt. Supply the following values at 200 Hz, in this order.
@@ -82,4 +122,4 @@ On a classic 16 MHz ATmega328P, the Capacity example directly polls UART0 at 250
 | P after Done | Length bytes and the two percentage bytes |
 | G after Done and an unsigned little-endian 16-bit empty weight in grams | Two unsigned little-endian 16-bit gram limits |
 
-Save the six data bytes or the entire seven-byte P response. Open calculator.html locally and load the file. The calculator performs the same integer gram conversion. It does not connect to hardware. The UART test sketch is blocking and must never be used to close a motor loop.
+Save the six data bytes or the entire seven-byte P response. The standalone calculator in the previous capacity study can read this file. The calculator performs the same integer gram conversion. It does not connect to hardware. The UART test sketch is blocking and must never be used to close a motor loop.
