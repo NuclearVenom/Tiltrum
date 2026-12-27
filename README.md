@@ -4,6 +4,24 @@ This is a research controller for a two-wheel, side-by-side inverted pendulum wi
 
 Install the Tiltrum ZIP with the Arduino IDE's Add .ZIP Library option. The interface is C++11, using 32-bit IEEE floats, two's complement and arithmetic signed right shift.
 
+## Version 0.6.0 • Braking, load shifts and small sills
+
+**Experimental, supervised use only.** In the paired motion study, the new controller stopped early in all 12 high-mounted-load trials on one tall simulated chassis. Turning off the extra tilt correction eliminated those stops but did not make the tasks pass. The new controller also recorded more early stops overall in Gazebo. Keep independent support in place. A stationary mass check does not establish safe travel under load.
+
+The existing 200 Hz MotionDrive interface is unchanged. Reuse the same robot-specific, verified four-byte length profile. The new scheduling constants are built in. Commission and run separate firmware. For an unloaded start or normal travel, use begin, request, tick and brake as described below. No map, payload mass or new sensor is required by that path.
+
+- Controlled braking limits the initial reference slope using calibrated length. As speed drops, the reference tapers to a minimum deceleration selected when the stop begins. The target distance accumulates only part of the braking ramp so that the robot has less distance to undo. A stopped speed reference does not imply a stationary chassis. Allow for initial forward movement, rebound, residual creep and controller delay. The command watchdog still expires after 30 ticks.
+- A filtered tilt residual adds a bounded correction for changing loads. It can also respond to acceleration, grade or IMU bias. It does not identify cargo position. The previous loaded-stability verification remains a separate supervised preflight check.
+- A sharp loss of wheel speed combined with a rise in pitch rate can trigger up to 35 ms of additional assistance. This response uses the remaining motor authority. It cannot guarantee that the robot will climb a step.
+
+### Optional map cue
+
+For a verified, straight, clear, supported test course only, call `motion.planSill(frontMetres, verified)` once after a successful begin. Supply the forward edge as an **absolute signed wheel-odometry coordinate measured from the current release origin**, in metres. A positive value below 200 is required. This is a waypoint supplied by your own application. The controller has no sensor for detecting traversable steps. The verification flag must come from independent clearance and course checks. A false return clears the cue.
+
+The only tested crossing command peaked at 0.25 m/s. The feature can briefly raise actual speed and needs clearance beyond the obstacle. Never enable it on an unknown obstacle or near people. The aid starts within about 32 cm of the estimated edge and tapers near the lip. It times out after 8 seconds. A brake, expired request, reverse command, request above 0.30 m/s or yaw-rate request above 0.20 rad/s cancels the cue. Call `motion.cancelSill()` to clear it explicitly. Disarm or abort independently if conditions change. The recorded-data serial sketch covers the normal interface only. The AVR probe also tests a mapped crossing.
+
+The 16 MHz application link test with a map cue and placeholder I/O used 24,008 bytes of flash and 296 bytes of static RAM. The motion object takes 221 bytes within that total. A separate instruction-level replay observed 344 bytes peak stack and a maximum of 1.856 ms per controller tick. Add and time the actual IMU, encoder, motor and application code before hardware use.
+
 ## Version 0.5.0 • Moving under balance
 
 Use **tw::MotionDrive** in your application after supervised commissioning. A four-byte **tw::Length** remains the only fitted value needed by the motion controller. Load approval, geometry checks and driver limits remain separate responsibilities. A stationary check alone cannot qualify a robot for travel. Keep the same sensor axes, travel units, wheel radius, track width, timing, motor direction and feedback mode used in calibration.

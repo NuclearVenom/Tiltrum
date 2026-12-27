@@ -272,6 +272,8 @@ public:
     }
     static S quantize(float f){return code(f);}
     S slipQ()const{return slip;}
+    // Inferred dynamic tilt minus the slow integral's equilibrium trim, Q13.
+    S untrimmedTiltQ() const {return S(I(tilt1)-((integral+4096)>>13));}
     S marginQ()const{return margin;}
     S responseQ()const{return response;}
     Motors update(float th,float w,float v,float x,float z,float yaw){

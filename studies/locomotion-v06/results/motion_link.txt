@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  23786	    222	     74	  24082	   5e12	../build/uno/motion_link.elf

@@ -12,6 +12,11 @@ private:
     float path=0,head=0;
     int16_t wishV=0,wishW=0,vel=0,omega=0,scale=8192,friction=0;
     float low=0, accel=0;
+    // Schedule stop shaping once per profile. No extra fitted values.
+    float taper=0,stopGain=0,loadGain=0,loadResidual=0;
+    float trendV=0,trendW=0,sillAt=0,approach=0;
+    uint8_t brakeFloor=19,maxDecel=0,pulse=0,refractory=0;
+    uint16_t horizon=0;
     int16_t lastRate=0,effort=0;
     int32_t sumD=0,sumZ=0,lagD=0,trim=0,coeff=0;
     uint8_t age=255,phase=0,hold=0;
@@ -49,6 +54,16 @@ public:
     bool begin(Length p){
         *this=MotionDrive();
         if(!p.valid()||!drive.begin(p.expand())){state=Fault;return false;}
+        float quick=(.51f-p.metres)*2.8f;
+        if(quick>1.f)quick=1.f;
+        if(quick<0.f)quick=0.f;
+        maxDecel=uint8_t(54.f+34.f*quick);
+        taper=.018f+.014f*quick;
+        stopGain=.027f+.053f*quick;
+        float compact=(.55f-p.metres)*6.f;
+        if(compact<0.f)compact=0.f;
+        if(compact>1.f)compact=1.f;
+        loadGain=.225f+.22f*compact;
         coeff=62*256; state=Expired;return true;
     }
     Status status()const{return state;}
@@ -62,7 +77,16 @@ public:
         wishV=q(mps);wishW=q(radiansPerSec);
         braking=false;age=0;return true;
     }
-    void brake(){wishV=wishW=0;braking=true;age=0;}
+    void cancelSill(){horizon=0;approach=0;}
+    // OPTIONAL. Use once on a verified, clear, straight course. Supply the
+    // front edge in the same signed encoder coordinates as x. Never infer
+    // traversability from this function. A hint can increase speed.
+    bool planSill(float frontMetres,bool verified){
+        cancelSill();
+        if(!healthy()||!verified||braking||!(frontMetres>0.f&&frontMetres<200.f))return false;
+        sillAt=frontMetres;horizon=1600;return true;
+    }
+    void brake(){wishV=wishW=0;braking=true;age=0;cancelSill();}
     float referenceVelocity()const{return vel/8192.f;}
     float referenceTurn()const{return omega/8192.f;}
     float steeringGain()const{return scale/8192.f;}
@@ -88,7 +112,18 @@ public:
         int16_t wTarget=stop?0:clip(wishW,wMax);
         bool weak=drive.responseQ()<1100;
         // Q13 reference changes per 5 ms. Brake ramps give balance priority.
-        const int16_t brakeDelta=50;
+        // Limit the initial slope, then taper as the reference nears zero.
+        int16_t brakeDelta=maxDecel;
+        if(stop){
+            int16_t step=1+int16_t(mag(vel)*taper);
+            // Pick once at onset. Short requests end promptly, longer
+            // ones get a smoother tail, and no reference crawls forever.
+            if(state!=Expired && state!=Braking)
+                brakeFloor=mag(vel)<=983?19:mag(vel)>3686?9:6;
+            if(step<brakeFloor)step=brakeFloor;
+            if(step<brakeDelta)brakeDelta=step;
+            cancelSill();
+        }
         const int16_t av=stop?brakeDelta:(stressed?10:weak?17:25);
         const int16_t aw=stop?182:(stressed?54:weak?94:130);
         int16_t old=vel,oldW=omega;
@@ -96,16 +131,50 @@ public:
         float ex=x-path,ey=yaw-head;
         if(fabsf(ex)>.38f){ex=ex>0?.38f:-.38f;path=x-ex;}
         if(fabsf(ey)>.72f){ey=ey>0?.72f:-.72f;head=yaw-ey;}
-        path+=(int32_t(vel)+old)*(.0025f/8192);
+        // Limit target drift during the brake transient.
+        path+=(int32_t(vel)+old)*(.0025f/8192)*(stop?.61f:1.f);
         head+=(int32_t(omega)+oldW)*(.0025f/8192);
         // Filter acceleration demand and compensate tilt-sensor lag. Only
         // the tracking path receives the assist, not the drive identification.
         float change=(vel-old)*(200.f/8192.f);
-        accel+=(change-accel)*(.005f/.105f);
+        accel+=(change-accel)*(.005f/.12f);
         float desired=vel/8192.f;
         low+=(desired-low)*(.005f/1.5f);
-        float help=-(stop?.048f:.095f)*accel+.065f*(desired-low)
-                    +(stop?.045f:.026f)*(v-desired)+(stop?-.06f:-.022f)*ex;
+        float help=-(stop?stopGain:.057f)*accel+.065f*(desired-low)
+                    +.035f*(v-desired)+(stop?-.117f:-.016f)*ex;
+        // Filter the 30 ms acceleration/gyro innovation. This responds to a
+        // moving load before the equilibrium integrator catches up. Limit it
+        // since grade and inertial-sensor errors can create similar residuals.
+        loadResidual+=.02f*(drive.untrimmedTiltQ()/8192.f-loadResidual);
+        float correction=loadGain*loadResidual;
+        if(correction>.04f)correction=.04f;
+        if(correction<-.04f)correction=-.04f;
+        help+=correction;
+        // Coincident wheel slowdown and forward pitch-rate rise. At most
+        // 35 ms of assistance per 400 ms. Balance allocation still applies.
+        float dir=desired>=0?1.f:-1.f;
+        float fall=dir*(trendV-v),rise=dir*(w-trendW);
+        trendV+=.065f*(v-trendV);
+        trendW+=.065f*(w-trendW);
+        if(refractory)--refractory;
+        if(!stop&&!refractory&&fabsf(desired)>.12f&&dir*trendV>.095f&&mag(omega)<2500&&
+           fall>.025f&&rise>.13f&&dir*w>.04f&&dir*th>-.10f&&margin>1000){
+            pulse=7;refractory=80;
+        }
+        if(stop||dir*w<-.10f||dir*v>fabsf(desired)+.15f)pulse=0;
+        if(pulse){--pulse;help+=.027f*dir;}
+        // One-use approach assistance. Decay after the front edge, cancel
+        // on braking, turns, reversal, expiry or a missed travel window.
+        if(horizon){
+            float gap=sillAt-x;
+            if(!--horizon || gap<-.15f || wishV<0 || mag(wishW)>1638 || wishV>2458){
+                cancelSill();
+            }else{
+                bool active=desired>.14f && gap<.32f && gap>.03f && !stressed;
+                approach+=((active?.04f:0.f)-approach)*(active?.04f:.05f);
+                if(!stressed)help-=approach;
+            }
+        }
         if(help>.16f)help=.16f;
         if(help<-.16f)help=-.16f;
         int16_t ff=friction+(omega>>6);
