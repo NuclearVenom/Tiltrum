@@ -4,7 +4,20 @@ This is a research controller for a two-wheel, side-by-side inverted pendulum wi
 
 Install the Tiltrum ZIP with the Arduino IDE's Add .ZIP Library option. The interface is C++11, using 32-bit IEEE floats, two's complement and arithmetic signed right shift.
 
-## New in 0.4.0 • Loaded stability and payload center of mass
+## Version 0.5.0 • Moving under balance
+
+Use **tw::MotionDrive** in your application after supervised commissioning. A four-byte **tw::Length** remains the only fitted value needed by the motion controller. Load approval, geometry checks and driver limits remain separate responsibilities. A stationary check alone cannot qualify a robot for travel. Keep the same sensor axes, travel units, wheel radius, track width, timing, motor direction and feedback mode used in calibration.
+
+1. Start supported and disarmed. Verify the profile belongs to this robot and check independent drive, interlock, floor and cargo limits. If loaded, require the previous mass check and separate loaded verification. Clear motor history, command queues and encoder origins. Reject failure from `motion.begin(length)`. A valid start has status Expired and zero target.
+2. Use the six sensor quantities in the table below at **200 Hz**. Supply continuous, signed forward wheel distance along the path and **unwrapped** differential encoder angle, even when turning through a full circle. The gyro yaw rate is positive when the right wheel moves faster. In the trials encoder speed used a six-tick difference and pitch compensation. Confirm sensor data, interlocks, timestamps and both encoder signs independently. Never forward a stale reading as healthy.
+3. Start with zero velocity and allow two seconds to settle. On each fresh command call `motion.request(metresPerSecond,radiansPerSecond)`. Refresh well inside 150 ms. Never resend an old packet as fresh. The absolute input ceilings are 0.65 m/s and 2 rad/s. These are interface bounds. The motion trials used at most 0.40 m/s and 1.40 rad/s. Commands outside the bounds or nonfinite values return false and request braking while armed. Restricted means the controller reduced a demand or clipped steering. The resulting path can differ from the request.
+4. Call `auto out=motion.tick(th,w,v,x,z,yaw,healthy)` once every 5 ms. Apply normalized left and right requests only while the controller and independent interlocks are healthy. Enforce current limits, motor polarity and an external timing watchdog. Do not permit a missed deadline to leave a previous output active. The command timer counts successful calls, so it cannot detect a frozen scheduler.
+5. Use `motion.brake()` for a controlled ramp to zero speed and continued balancing. If no fresh request arrives, the next tick after 30 command intervals also ramps to zero. A fresh valid request resumes motion, including after a brake. Require deliberate rearming upstream if this is undesirable. This is not an emergency stop or a guarantee of stopping distance. The robot may temporarily drive forward to regain balance.
+6. On any safety fault or loss of control, independently disable drive hardware and provide mechanical support. `motion.abort()` latches Fault. `motion.disarm()` selects Off. Neither method drives pins. Active control requires a new, supported begin after either. The built-in input cutoffs are 0.52 rad pitch, 9 rad/s pitch rate, 2.5 m/s speed, 200 m signed travel, 8 rad/s yaw rate and 400 rad accumulated yaw. Avoid approaching these limits. The design has been evaluated on short journeys only.
+
+The motion sketch is for recorded data only. It uses the serial format below at 250000 baud on a 16 MHz Uno R3. Begin from Off with L and four profile bytes. Send D with six sensor floats followed by speed and yaw-rate floats, B with six sensor floats to brake, or T with six sensor floats to advance without refreshing a command. D, B and T return left and right floats. X disarms. All replies end with a status byte in order Off 0, Tracking 1, Braking 2, Expired 3, Restricted 4 and Fault 5. The bench example blocks on the UART and omits a real-time sensor adapter. Do not attach a motor driver to it.
+
+## Version 0.4.0 • Loaded stability and payload center of mass
 
 This experimental check estimates **upward height above the axle and signed forward displacement from it** in the upright robot frame. It does not estimate sideways displacement or track an arbitrary trajectory. For sliding cargo the reported offset is the final settled position. Repeat the same slide during both loaded phases. The model used compact simulated payloads, with little intrinsic pitch inertia. Distributed, deformable or liquid loads can give very different results.
 
@@ -42,7 +55,7 @@ On a 16 MHz ATmega328P the Loaded sketch polls UART0 at 250000 baud. All integer
 | T, six float readings | Two float wheel commands |
 | P, disarmed, verified | Boolean pass, then forward, up and body floats |
 
-The serial example represents external status only for emulation. A real device needs independent sensors and a hardware disable circuit. See the study's avr/serial.cjs for a working binary replay client.
+The serial example represents external status only for emulation. A real device needs independent sensors and a hardware disable circuit. The motion study includes an avr/serial.cjs replay client specifically for the Motion sketch.
 
 ## Commission a single value
 

@@ -1,0 +1,9 @@
+/dev/shm/cap/inputs/gztest_cal.csv 48 designs
+/dev/shm/cap/inputs/learn_cal.csv 2048 designs
+/dev/shm/cap/inputs/test_cal.csv 1536 designs
+/dev/shm/loaded/inputs/dev_cal.csv 2048 designs
+/dev/shm/loaded/inputs/gztest_cal.csv 48 designs
+/dev/shm/loaded/inputs/test_cal.csv 1536 designs
+dev 96 designs, including 0 previous matches
+test 320 designs, including 0 previous matches
+gztest 20 designs, including 0 previous matches

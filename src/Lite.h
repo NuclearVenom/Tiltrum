@@ -139,9 +139,9 @@ class Lite {
             dirty=true;
         }
     }
-    I pitchLoop(I th,I w,I v,I x){
+    I pitchLoop(I th,I w,I v,I x,I reference=0,I assist=0){
         I trim=(integral+4096)>>13;
-        observe(th,w,v,trim);
+        observe(th,w,v+reference,trim);
         if(age<255)++age;
         int8_t dir=(prev>2294)-(prev< -2294);
         if(dir && dir!=sign){
@@ -163,7 +163,7 @@ class Lite {
         I bound=1939+mul(334,mag1((I(response)*1311)>>8));
         I track=clamp(wide(kv,v+mul(7213,Lw))+mul(kx,x),-bound,bound);
         I K=mul(gain,guard); // Q8
-        I u0=e+mul(damp,w)+track;
+        I u0=e+mul(damp,w)+track+assist;
         load=clamp(I(load)+mul(700,I(lag)-load)+((wide(w-oldW,inverse)*17491+512)>>10),-12288,12288);
         oldW=w;
         relative=(I(relative)>>1)+mul(5079,lag);
@@ -175,7 +175,7 @@ class Lite {
         // Outside this interval the final need is already saturated.
         I deltaDrive=clamp(drive-lag,-250000L,250000L);
         I need=sat(drive+wide(kRate,w)+wide((I(sqrtA)*205)>>10,deltaDrive));
-        I future=v+mul(arm,lag);
+        I future=v+reference+mul(arm,lag);
         I authority=clamp(7455-wide(2867,need>=0?future:-future),1720,Q);
         margin=mul(authority,Q-residual)-absq(need);
         if(margin<0){if(over<16)++over;if(over==16)alarm=true;}
@@ -236,6 +236,11 @@ public:
         ready=true;return true;
     }
     Pair step(S pitch,S pitchRate,S speed,S distance,S gyroZ,S encYaw){
+        return follow(pitch,pitchRate,speed,distance,gyroZ,encYaw,0,0,Q);
+    }
+    // The motion supervisor subtracts its accumulated references before
+    // quantization. Keep actual speed for identification and headroom.
+    Pair follow(S pitch,S pitchRate,S speed,S distance,S gyroZ,S encYaw,S vRef,S steerFF,S steerScale,S assist=0){
         if(!ready)return {0,0,0,false};
         I v=speed;
         yawV+=wide(2621,I(gyroZ)-yawV);
@@ -251,9 +256,10 @@ public:
         I risk=mag1(excess*68);
         slip=risk>slip?risk:mul(7700,slip);
         if(I(prev)*v>0)v=soft(v,(excess*9)>>1);
-        I u=pitchLoop(pitch,pitchRate,v,distance);
+        I u=pitchLoop(pitch,pitchRate,v,distance,vRef,assist);
         I damping=wide(yawP,soft(psi,16))+mul(yawD,soft(yawV,66));
-        I turn=awake?mul(Q-slip,mul(bias,u)-clamp(damping,-1393,1393)):0;
+        I correction=wide(steerScale,clamp(damping,-3200,3200));
+        I turn=(awake||steerFF)?mul(Q-slip,mul(bias,u)+clamp(I(steerFF)-correction,-1393,1393)):0;
         I cap=Q-mul(7373,slip);
         if(ramp<Q){
             if(ramp==0)ramp=1638;
@@ -264,6 +270,10 @@ public:
         I room=Q-absq(u),d=clamp(turn,-room,room);
         return {S(u-d),S(u+d),S(u),turn!=d};
     }
+    static S quantize(float f){return code(f);}
+    S slipQ()const{return slip;}
+    S marginQ()const{return margin;}
+    S responseQ()const{return response;}
     Motors update(float th,float w,float v,float x,float z,float yaw){
         Pair p=step(code(th),code(w),code(v),code(x),code(z),code(yaw));
         return {p.left/8192.f,p.right/8192.f,p.common/8192.f,p.limited};
