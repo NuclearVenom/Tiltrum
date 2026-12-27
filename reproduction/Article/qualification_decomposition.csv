@@ -1,0 +1,11 @@
+panel,cohort,designs,scheduled,single,four,gained,lost,net
+reduced,both,886,6202,5874,5875,54,55,-1
+reduced,one_only,42,294,281,0,281,0,281
+reduced,four_only,58,406,0,350,0,350,-350
+reduced,neither,38,266,0,0,0,0,0
+reduced,scheduled,1024,7168,6155,6225,335,405,-70
+gazebo,both,44,308,291,286,6,1,5
+gazebo,one_only,0,0,0,0,0,0,0
+gazebo,four_only,3,21,0,16,0,16,-16
+gazebo,neither,1,7,0,0,0,0,0
+gazebo,scheduled,48,336,291,302,6,17,-11

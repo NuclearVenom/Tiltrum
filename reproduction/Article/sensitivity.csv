@@ -1,0 +1,13 @@
+panel,subset,metric,designs,starts,old,new,delta_pp,low_pp,high_pp,more,equal,fewer
+test,all,pass,293,17580,15281,16043,4.33447,3.77133,4.87486,254,25,14
+test,all,stop,293,17580,344,296,-0.27304,-0.438,-0.07395,16,213,64
+test,excluding_brake,pass,293,16115,14490,14934,2.7552,2.19051,3.30763,208,71,14
+test,excluding_brake,stop,293,16115,340,294,-0.28545,-0.4592,-0.07446,17,214,62
+test,excluding_sill,pass,293,16115,14342,14972,3.9094,3.36333,4.45548,233,46,14
+test,excluding_sill,stop,293,16115,14,27,0.08067,-0.01862,0.25442,4,286,3
+gztest,all,pass,19,1140,941,990,4.29825,3.15789,5.4386,17,2,0
+gztest,all,stop,19,1140,67,72,0.4386,-0.08772,1.05263,5,12,2
+gztest,excluding_brake,pass,19,1045,906,916,0.95694,-0.38278,2.20096,11,4,4
+gztest,excluding_brake,stop,19,1045,66,71,0.47847,-0.09569,1.14833,5,12,2
+gztest,excluding_sill,pass,19,1045,899,950,4.88038,3.63636,6.1244,17,2,0
+gztest,excluding_sill,stop,19,1045,21,20,-0.09569,-0.28708,0.0,0,18,1

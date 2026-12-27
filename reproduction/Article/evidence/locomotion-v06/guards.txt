@@ -1,0 +1,2 @@
+PASS  guarded map cues, sensor priority and bidirectional reference decay
+PASS  profile, disarm, freshness, braking, invalid input, combined limits, hold, unwrapped yaw and output bounds

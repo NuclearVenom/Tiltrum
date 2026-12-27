@@ -1,0 +1,29 @@
+{
+  "name": "motion",
+  "statuses": {
+    "1": 14577,
+    "2": 1000,
+    "4": 23
+  },
+  "files": 7,
+  "samples": 15600,
+  "objectBytes": 221,
+  "stackObserved": 344,
+  "setupStackObserved": 344,
+  "medianUs": 1450.375,
+  "p99Us": 1730.0625,
+  "maxUs": 1856,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 0,
+    "2500": 0,
+    "3000": 0,
+    "3500": 3566,
+    "4000": 15600
+  }
+}

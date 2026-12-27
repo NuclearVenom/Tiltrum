@@ -1,0 +1,6 @@
+version,all_passes,all_stops,high_passes,high_stops
+test_old_motion,13,0,0,0
+test_new_motion,9,12,0,12
+case138_noTrim,11,0,0,0
+case138_noPulse,9,12,0,12
+case138_neither,11,0,0,0

@@ -1,0 +1,144 @@
+{
+  "robots": 969,
+  "pool_n": 959,
+  "seeds": {
+    "nominal": [
+      0.30000001192092896,
+      44.0,
+      62.0,
+      0.0
+    ],
+    "pooled": [
+      0.23901014029979706,
+      35.95625305175781,
+      68.20025634765625,
+      -0.0013393997214734554
+    ]
+  },
+  "reference_checks": {
+    "restart": {
+      "bytes": true,
+      "success": true
+    },
+    "deploy": {
+      "bytes": true,
+      "success": true
+    }
+  },
+  "scores": {
+    "personal": {
+      "restart": {
+        "total": 969,
+        "passes": 967,
+        "by_case": [
+          967
+        ],
+        "all_pass": 967,
+        "personal_only": 0,
+        "other_only": 0,
+        "personal_minus_other_pp": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "deploy": {
+        "total": 6783,
+        "passes": 6382,
+        "by_case": [
+          965,
+          965,
+          947,
+          913,
+          924,
+          958,
+          710
+        ],
+        "all_pass": 661,
+        "personal_only": 0,
+        "other_only": 0,
+        "personal_minus_other_pp": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "nominal": {
+      "restart": {
+        "total": 969,
+        "passes": 911,
+        "by_case": [
+          911
+        ],
+        "all_pass": 911,
+        "personal_only": 58,
+        "other_only": 2,
+        "personal_minus_other_pp": [
+          5.7792,
+          4.3344,
+          7.3271
+        ]
+      },
+      "deploy": {
+        "total": 6783,
+        "passes": 5907,
+        "by_case": [
+          905,
+          942,
+          857,
+          850,
+          867,
+          881,
+          605
+        ],
+        "all_pass": 531,
+        "personal_only": 512,
+        "other_only": 37,
+        "personal_minus_other_pp": [
+          7.0028,
+          5.9413,
+          8.1232
+        ]
+      }
+    },
+    "pooled": {
+      "restart": {
+        "total": 969,
+        "passes": 876,
+        "by_case": [
+          876
+        ],
+        "all_pass": 876,
+        "personal_only": 91,
+        "other_only": 0,
+        "personal_minus_other_pp": [
+          9.3911,
+          7.6367,
+          11.2513
+        ]
+      },
+      "deploy": {
+        "total": 6783,
+        "passes": 5805,
+        "by_case": [
+          873,
+          933,
+          810,
+          841,
+          863,
+          863,
+          622
+        ],
+        "all_pass": 522,
+        "personal_only": 611,
+        "other_only": 34,
+        "personal_minus_other_pp": [
+          8.5066,
+          7.2534,
+          9.8481
+        ]
+      }
+    }
+  }
+}

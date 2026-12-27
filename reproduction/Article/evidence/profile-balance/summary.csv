@@ -1,0 +1,309 @@
+group,mode,scenario,designs_ran,designs_total,qualified_trials,passes,conditional_pct,opportunities,end_to_end_pct,stops,pass_and_yaw,all_pass_designs
+fast,cold_all,All,1024,1024,7168,6754,94.2243,7168,94.2243,314,6738,712
+fast,cold_all,Empty,1024,1024,1024,1021,99.707,1024,99.707,0,1021,1021
+fast,cold_all,Low load,1024,1024,1024,1019,99.5117,1024,99.5117,2,1018,1019
+fast,cold_all,High load,1024,1024,1024,1018,99.4141,1024,99.4141,4,1015,1018
+fast,cold_all,Off-center,1024,1024,1024,955,93.2617,1024,93.2617,54,950,955
+fast,cold_all,Sliding load,1024,1024,1024,986,96.2891,1024,96.2891,21,985,986
+fast,cold_all,Push,1024,1024,1024,1010,98.6328,1024,98.6328,0,1010,1010
+fast,cold_all,Combined stress,1024,1024,1024,745,72.7539,1024,72.7539,233,739,745
+fast,cold_paired,All,903,1024,6321,5955,94.2098,6321,,291,5941,620
+fast,cold_paired,Empty,903,1024,903,901,99.7785,903,,0,901,901
+fast,cold_paired,Low load,903,1024,903,900,99.6678,903,,2,899,900
+fast,cold_paired,High load,903,1024,903,897,99.3355,903,,4,894,897
+fast,cold_paired,Off-center,903,1024,903,841,93.134,903,,51,838,841
+fast,cold_paired,Sliding load,903,1024,903,868,96.124,903,,20,867,868
+fast,cold_paired,Push,903,1024,903,900,99.6678,903,,0,900,900
+fast,cold_paired,Combined stress,903,1024,903,648,71.7608,903,,214,642,648
+fast,fixed,All,903,1024,6321,5856,92.6436,7168,81.6964,411,5839,562
+fast,fixed,Empty,903,1024,903,898,99.4463,1024,87.6953,0,898,898
+fast,fixed,Low load,903,1024,903,901,99.7785,1024,87.9883,2,901,901
+fast,fixed,High load,903,1024,903,859,95.1274,1024,83.8867,21,857,859
+fast,fixed,Off-center,903,1024,903,857,94.9059,1024,83.6914,43,852,857
+fast,fixed,Sliding load,903,1024,903,859,95.1274,1024,83.8867,39,855,859
+fast,fixed,Push,903,1024,903,894,99.0033,1024,87.3047,5,894,894
+fast,fixed,Combined stress,903,1024,903,588,65.1163,1024,57.4219,301,582,588
+fast,hybrid,All,903,1024,6321,5949,94.1149,7168,82.9939,291,5931,607
+fast,hybrid,Empty,903,1024,903,901,99.7785,1024,87.9883,0,901,901
+fast,hybrid,Low load,903,1024,903,902,99.8893,1024,88.0859,1,901,902
+fast,hybrid,High load,903,1024,903,888,98.3389,1024,86.7188,3,883,888
+fast,hybrid,Off-center,903,1024,903,853,94.4629,1024,83.3008,42,851,853
+fast,hybrid,Sliding load,903,1024,903,867,96.0133,1024,84.668,23,866,867
+fast,hybrid,Push,903,1024,903,899,99.557,1024,87.793,0,899,899
+fast,hybrid,Combined stress,903,1024,903,639,70.7641,1024,62.4023,222,630,639
+fast,adaptive,All,903,1024,6321,5953,94.1781,7168,83.0497,282,5940,617
+fast,adaptive,Empty,903,1024,903,898,99.4463,1024,87.6953,0,898,898
+fast,adaptive,Low load,903,1024,903,898,99.4463,1024,87.6953,1,898,898
+fast,adaptive,High load,903,1024,903,899,99.557,1024,87.793,3,896,899
+fast,adaptive,Off-center,903,1024,903,847,93.7984,1024,82.7148,43,846,847
+fast,adaptive,Sliding load,903,1024,903,866,95.9025,1024,84.5703,22,864,866
+fast,adaptive,Push,903,1024,903,902,99.8893,1024,88.0859,0,901,902
+fast,adaptive,Combined stress,903,1024,903,643,71.2071,1024,62.793,213,637,643
+fast_restart,cold_all,All,1024,1024,1024,1021,99.707,1024,99.707,0,1021,1021
+fast_restart,cold_all,Original configuration,1024,1024,1024,1021,99.707,1024,99.707,0,1021,1021
+fast_restart,cold_paired,All,903,1024,903,903,100.0,903,,0,903,903
+fast_restart,cold_paired,Original configuration,903,1024,903,903,100.0,903,,0,903,903
+fast_restart,fixed,All,903,1024,903,901,99.7785,1024,87.9883,0,901,901
+fast_restart,fixed,Original configuration,903,1024,903,901,99.7785,1024,87.9883,0,901,901
+fast_restart,hybrid,All,903,1024,903,902,99.8893,1024,88.0859,0,902,902
+fast_restart,hybrid,Original configuration,903,1024,903,902,99.8893,1024,88.0859,0,902,902
+fast_restart,adaptive,All,903,1024,903,902,99.8893,1024,88.0859,0,902,902
+fast_restart,adaptive,Original configuration,903,1024,903,902,99.8893,1024,88.0859,0,902,902
+fast_retry,cold_all,All,121,121,847,799,94.3329,847,94.3329,23,797,92
+fast_retry,cold_all,Empty,121,121,121,120,99.1736,121,99.1736,0,120,120
+fast_retry,cold_all,Low load,121,121,121,119,98.3471,121,98.3471,0,119,119
+fast_retry,cold_all,High load,121,121,121,121,100.0,121,100.0,0,121,121
+fast_retry,cold_all,Off-center,121,121,121,114,94.2149,121,94.2149,3,112,114
+fast_retry,cold_all,Sliding load,121,121,121,118,97.5207,121,97.5207,1,118,118
+fast_retry,cold_all,Push,121,121,121,110,90.9091,121,90.9091,0,110,110
+fast_retry,cold_all,Combined stress,121,121,121,97,80.1653,121,80.1653,19,97,97
+fast_retry,cold_paired,All,38,121,266,252,94.7368,266,,9,250,29
+fast_retry,cold_paired,Empty,38,121,38,38,100.0,38,,0,38,38
+fast_retry,cold_paired,Low load,38,121,38,37,97.3684,38,,0,37,37
+fast_retry,cold_paired,High load,38,121,38,38,100.0,38,,0,38,38
+fast_retry,cold_paired,Off-center,38,121,38,36,94.7368,38,,1,34,36
+fast_retry,cold_paired,Sliding load,38,121,38,37,97.3684,38,,1,37,37
+fast_retry,cold_paired,Push,38,121,38,36,94.7368,38,,0,36,36
+fast_retry,cold_paired,Combined stress,38,121,38,30,78.9474,38,,7,30,30
+fast_retry,fixed,All,38,121,266,254,95.4887,847,29.9882,9,253,29
+fast_retry,fixed,Empty,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,fixed,Low load,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,fixed,High load,38,121,38,37,97.3684,121,30.5785,0,37,37
+fast_retry,fixed,Off-center,38,121,38,37,97.3684,121,30.5785,1,36,37
+fast_retry,fixed,Sliding load,38,121,38,37,97.3684,121,30.5785,1,37,37
+fast_retry,fixed,Push,38,121,38,37,97.3684,121,30.5785,0,37,37
+fast_retry,fixed,Combined stress,38,121,38,30,78.9474,121,24.7934,7,30,30
+fast_retry,hybrid,All,38,121,266,256,96.2406,847,30.2243,7,255,31
+fast_retry,hybrid,Empty,38,121,38,37,97.3684,121,30.5785,0,37,37
+fast_retry,hybrid,Low load,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,hybrid,High load,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,hybrid,Off-center,38,121,38,36,94.7368,121,29.7521,1,35,36
+fast_retry,hybrid,Sliding load,38,121,38,37,97.3684,121,30.5785,1,37,37
+fast_retry,hybrid,Push,38,121,38,37,97.3684,121,30.5785,0,37,37
+fast_retry,hybrid,Combined stress,38,121,38,33,86.8421,121,27.2727,5,33,33
+fast_retry,adaptive,All,38,121,266,254,95.4887,847,29.9882,9,253,29
+fast_retry,adaptive,Empty,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,adaptive,Low load,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,adaptive,High load,38,121,38,38,100.0,121,31.405,0,38,38
+fast_retry,adaptive,Off-center,38,121,38,36,94.7368,121,29.7521,1,35,36
+fast_retry,adaptive,Sliding load,38,121,38,37,97.3684,121,30.5785,1,37,37
+fast_retry,adaptive,Push,38,121,38,36,94.7368,121,29.7521,0,36,36
+fast_retry,adaptive,Combined stress,38,121,38,31,81.5789,121,25.6198,7,31,31
+fast_two_attempts,cold_all,All,1024,1024,7168,6754,94.2243,7168,94.2243,314,6738,712
+fast_two_attempts,cold_all,Empty,1024,1024,1024,1021,99.707,1024,99.707,0,1021,1021
+fast_two_attempts,cold_all,Low load,1024,1024,1024,1019,99.5117,1024,99.5117,2,1018,1019
+fast_two_attempts,cold_all,High load,1024,1024,1024,1018,99.4141,1024,99.4141,4,1015,1018
+fast_two_attempts,cold_all,Off-center,1024,1024,1024,955,93.2617,1024,93.2617,54,950,955
+fast_two_attempts,cold_all,Sliding load,1024,1024,1024,986,96.2891,1024,96.2891,21,985,986
+fast_two_attempts,cold_all,Push,1024,1024,1024,1010,98.6328,1024,98.6328,0,1010,1010
+fast_two_attempts,cold_all,Combined stress,1024,1024,1024,745,72.7539,1024,72.7539,233,739,745
+fast_two_attempts,cold_paired,All,941,1024,6587,6207,94.2311,6587,,300,6191,649
+fast_two_attempts,cold_paired,Empty,941,1024,941,939,99.7875,941,,0,939,939
+fast_two_attempts,cold_paired,Low load,941,1024,941,937,99.5749,941,,2,936,937
+fast_two_attempts,cold_paired,High load,941,1024,941,935,99.3624,941,,4,932,935
+fast_two_attempts,cold_paired,Off-center,941,1024,941,877,93.1987,941,,52,872,877
+fast_two_attempts,cold_paired,Sliding load,941,1024,941,905,96.1743,941,,21,904,905
+fast_two_attempts,cold_paired,Push,941,1024,941,936,99.4687,941,,0,936,936
+fast_two_attempts,cold_paired,Combined stress,941,1024,941,678,72.051,941,,221,672,678
+fast_two_attempts,fixed,All,941,1024,6587,6110,92.7585,7168,85.24,420,6092,591
+fast_two_attempts,fixed,Empty,941,1024,941,936,99.4687,1024,91.4062,0,936,936
+fast_two_attempts,fixed,Low load,941,1024,941,939,99.7875,1024,91.6992,2,939,939
+fast_two_attempts,fixed,High load,941,1024,941,896,95.2179,1024,87.5,21,894,896
+fast_two_attempts,fixed,Off-center,941,1024,941,894,95.0053,1024,87.3047,44,888,894
+fast_two_attempts,fixed,Sliding load,941,1024,941,896,95.2179,1024,87.5,40,892,896
+fast_two_attempts,fixed,Push,941,1024,941,931,98.9373,1024,90.918,5,931,931
+fast_two_attempts,fixed,Combined stress,941,1024,941,618,65.6748,1024,60.3516,308,612,618
+fast_two_attempts,hybrid,All,941,1024,6587,6205,94.2007,7168,86.5653,298,6186,638
+fast_two_attempts,hybrid,Empty,941,1024,941,938,99.6812,1024,91.6016,0,938,938
+fast_two_attempts,hybrid,Low load,941,1024,941,940,99.8937,1024,91.7969,1,939,940
+fast_two_attempts,hybrid,High load,941,1024,941,926,98.406,1024,90.4297,3,921,926
+fast_two_attempts,hybrid,Off-center,941,1024,941,889,94.474,1024,86.8164,43,886,889
+fast_two_attempts,hybrid,Sliding load,941,1024,941,904,96.068,1024,88.2812,24,903,904
+fast_two_attempts,hybrid,Push,941,1024,941,936,99.4687,1024,91.4062,0,936,936
+fast_two_attempts,hybrid,Combined stress,941,1024,941,672,71.4134,1024,65.625,227,663,672
+fast_two_attempts,adaptive,All,941,1024,6587,6207,94.2311,7168,86.5932,291,6193,646
+fast_two_attempts,adaptive,Empty,941,1024,941,936,99.4687,1024,91.4062,0,936,936
+fast_two_attempts,adaptive,Low load,941,1024,941,936,99.4687,1024,91.4062,1,936,936
+fast_two_attempts,adaptive,High load,941,1024,941,937,99.5749,1024,91.5039,3,934,937
+fast_two_attempts,adaptive,Off-center,941,1024,941,883,93.8363,1024,86.2305,44,881,883
+fast_two_attempts,adaptive,Sliding load,941,1024,941,903,95.9617,1024,88.1836,23,901,903
+fast_two_attempts,adaptive,Push,941,1024,941,938,99.6812,1024,91.6016,0,937,938
+fast_two_attempts,adaptive,Combined stress,941,1024,941,674,71.6259,1024,65.8203,220,668,674
+fast_late,cold_all,All,1024,1024,7168,6742,94.0569,7168,94.0569,319,6728,701
+fast_late,cold_all,Empty,1024,1024,1024,1018,99.4141,1024,99.4141,0,1018,1018
+fast_late,cold_all,Low load,1024,1024,1024,1020,99.6094,1024,99.6094,1,1018,1020
+fast_late,cold_all,High load,1024,1024,1024,1019,99.5117,1024,99.5117,4,1016,1019
+fast_late,cold_all,Off-center,1024,1024,1024,953,93.0664,1024,93.0664,56,950,953
+fast_late,cold_all,Sliding load,1024,1024,1024,987,96.3867,1024,96.3867,23,987,987
+fast_late,cold_all,Push,1024,1024,1024,1010,98.6328,1024,98.6328,0,1010,1010
+fast_late,cold_all,Combined stress,1024,1024,1024,735,71.7773,1024,71.7773,235,729,735
+fast_late,cold_paired,All,903,1024,6321,5938,93.9408,6321,,298,5926,606
+fast_late,cold_paired,Empty,903,1024,903,899,99.557,903,,0,899,899
+fast_late,cold_paired,Low load,903,1024,903,900,99.6678,903,,1,898,900
+fast_late,cold_paired,High load,903,1024,903,898,99.4463,903,,4,895,898
+fast_late,cold_paired,Off-center,903,1024,903,838,92.8018,903,,53,837,838
+fast_late,cold_paired,Sliding load,903,1024,903,868,96.124,903,,23,868,868
+fast_late,cold_paired,Push,903,1024,903,898,99.4463,903,,0,898,898
+fast_late,cold_paired,Combined stress,903,1024,903,637,70.5426,903,,217,631,637
+fast_late,fixed,All,903,1024,6321,5854,92.6119,7168,81.6685,413,5835,559
+fast_late,fixed,Empty,903,1024,903,900,99.6678,1024,87.8906,0,900,900
+fast_late,fixed,Low load,903,1024,903,901,99.7785,1024,87.9883,2,901,901
+fast_late,fixed,High load,903,1024,903,860,95.2381,1024,83.9844,21,858,860
+fast_late,fixed,Off-center,903,1024,903,856,94.7951,1024,83.5938,43,850,856
+fast_late,fixed,Sliding load,903,1024,903,859,95.1274,1024,83.8867,37,855,859
+fast_late,fixed,Push,903,1024,903,894,99.0033,1024,87.3047,5,894,894
+fast_late,fixed,Combined stress,903,1024,903,584,64.6733,1024,57.0312,305,577,584
+fast_late,hybrid,All,903,1024,6321,5934,93.8776,7168,82.7846,304,5916,602
+fast_late,hybrid,Empty,903,1024,903,899,99.557,1024,87.793,1,899,899
+fast_late,hybrid,Low load,903,1024,903,901,99.7785,1024,87.9883,1,900,901
+fast_late,hybrid,High load,903,1024,903,887,98.2281,1024,86.6211,3,882,887
+fast_late,hybrid,Off-center,903,1024,903,853,94.4629,1024,83.3008,42,851,853
+fast_late,hybrid,Sliding load,903,1024,903,863,95.5703,1024,84.2773,23,863,863
+fast_late,hybrid,Push,903,1024,903,900,99.6678,1024,87.8906,0,899,900
+fast_late,hybrid,Combined stress,903,1024,903,631,69.8782,1024,61.6211,234,622,631
+fast_late,adaptive,All,903,1024,6321,5945,94.0516,7168,82.9381,286,5935,613
+fast_late,adaptive,Empty,903,1024,903,901,99.7785,1024,87.9883,0,901,901
+fast_late,adaptive,Low load,903,1024,903,900,99.6678,1024,87.8906,1,900,900
+fast_late,adaptive,High load,903,1024,903,898,99.4463,1024,87.6953,3,895,898
+fast_late,adaptive,Off-center,903,1024,903,845,93.577,1024,82.5195,44,844,845
+fast_late,adaptive,Sliding load,903,1024,903,863,95.5703,1024,84.2773,20,863,863
+fast_late,adaptive,Push,903,1024,903,901,99.7785,1024,87.9883,0,900,901
+fast_late,adaptive,Combined stress,903,1024,903,637,70.5426,1024,62.207,218,632,637
+fast_fine,cold_all,All,64,64,448,416,92.8571,448,92.8571,18,416,44
+fast_fine,cold_all,Empty,64,64,64,63,98.4375,64,98.4375,0,63,63
+fast_fine,cold_all,Low load,64,64,64,64,100.0,64,100.0,0,64,64
+fast_fine,cold_all,High load,64,64,64,63,98.4375,64,98.4375,0,63,63
+fast_fine,cold_all,Off-center,64,64,64,59,92.1875,64,92.1875,3,59,59
+fast_fine,cold_all,Sliding load,64,64,64,60,93.75,64,93.75,1,60,60
+fast_fine,cold_all,Push,64,64,64,62,96.875,64,96.875,0,62,62
+fast_fine,cold_all,Combined stress,64,64,64,45,70.3125,64,70.3125,14,45,45
+fast_fine,cold_paired,All,59,64,413,385,93.2203,413,,18,385,40
+fast_fine,cold_paired,Empty,59,64,59,58,98.3051,59,,0,58,58
+fast_fine,cold_paired,Low load,59,64,59,59,100.0,59,,0,59,59
+fast_fine,cold_paired,High load,59,64,59,58,98.3051,59,,0,58,58
+fast_fine,cold_paired,Off-center,59,64,59,55,93.2203,59,,3,55,55
+fast_fine,cold_paired,Sliding load,59,64,59,56,94.9153,59,,1,56,56
+fast_fine,cold_paired,Push,59,64,59,58,98.3051,59,,0,58,58
+fast_fine,cold_paired,Combined stress,59,64,59,41,69.4915,59,,14,41,41
+fast_fine,fixed,All,59,64,413,382,92.4939,448,85.2679,25,382,36
+fast_fine,fixed,Empty,59,64,59,59,100.0,64,92.1875,0,59,59
+fast_fine,fixed,Low load,59,64,59,59,100.0,64,92.1875,0,59,59
+fast_fine,fixed,High load,59,64,59,55,93.2203,64,85.9375,1,55,55
+fast_fine,fixed,Off-center,59,64,59,56,94.9153,64,87.5,3,56,56
+fast_fine,fixed,Sliding load,59,64,59,55,93.2203,64,85.9375,3,55,55
+fast_fine,fixed,Push,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,fixed,Combined stress,59,64,59,40,67.7966,64,62.5,18,40,40
+fast_fine,hybrid,All,59,64,413,384,92.9782,448,85.7143,20,384,38
+fast_fine,hybrid,Empty,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,hybrid,Low load,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,hybrid,High load,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,hybrid,Off-center,59,64,59,55,93.2203,64,85.9375,3,55,55
+fast_fine,hybrid,Sliding load,59,64,59,56,94.9153,64,87.5,1,56,56
+fast_fine,hybrid,Push,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,hybrid,Combined stress,59,64,59,41,69.4915,64,64.0625,16,41,41
+fast_fine,adaptive,All,59,64,413,386,93.4625,448,86.1607,16,386,41
+fast_fine,adaptive,Empty,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,adaptive,Low load,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,adaptive,High load,59,64,59,59,100.0,64,92.1875,0,59,59
+fast_fine,adaptive,Off-center,59,64,59,55,93.2203,64,85.9375,3,55,55
+fast_fine,adaptive,Sliding load,59,64,59,57,96.6102,64,89.0625,0,57,57
+fast_fine,adaptive,Push,59,64,59,58,98.3051,64,90.625,0,58,58
+fast_fine,adaptive,Combined stress,59,64,59,41,69.4915,64,64.0625,13,41,41
+gazebo,cold_all,All,48,48,336,307,91.369,336,91.369,19,305,33
+gazebo,cold_all,Empty,48,48,48,47,97.9167,48,97.9167,0,47,47
+gazebo,cold_all,Low load,48,48,48,45,93.75,48,93.75,1,45,45
+gazebo,cold_all,High load,48,48,48,48,100.0,48,100.0,0,48,48
+gazebo,cold_all,Off-center,48,48,48,44,91.6667,48,91.6667,2,43,44
+gazebo,cold_all,Sliding load,48,48,48,41,85.4167,48,85.4167,6,40,41
+gazebo,cold_all,Push,48,48,48,46,95.8333,48,95.8333,0,46,46
+gazebo,cold_all,Combined stress,48,48,48,36,75.0,48,75.0,10,36,36
+gazebo,cold_paired,All,43,48,301,280,93.0233,301,,16,278,30
+gazebo,cold_paired,Empty,43,48,43,43,100.0,43,,0,43,43
+gazebo,cold_paired,Low load,43,48,43,41,95.3488,43,,1,41,41
+gazebo,cold_paired,High load,43,48,43,43,100.0,43,,0,43,43
+gazebo,cold_paired,Off-center,43,48,43,40,93.0233,43,,2,39,40
+gazebo,cold_paired,Sliding load,43,48,43,38,88.3721,43,,5,37,38
+gazebo,cold_paired,Push,43,48,43,42,97.6744,43,,0,42,42
+gazebo,cold_paired,Combined stress,43,48,43,33,76.7442,43,,8,33,33
+gazebo,fixed,All,43,48,301,277,92.0266,336,82.4405,20,277,30
+gazebo,fixed,Empty,43,48,43,42,97.6744,48,87.5,0,42,42
+gazebo,fixed,Low load,43,48,43,41,95.3488,48,85.4167,1,41,41
+gazebo,fixed,High load,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo,fixed,Off-center,43,48,43,40,93.0233,48,83.3333,2,40,40
+gazebo,fixed,Sliding load,43,48,43,38,88.3721,48,79.1667,5,38,38
+gazebo,fixed,Push,43,48,43,41,95.3488,48,85.4167,1,41,41
+gazebo,fixed,Combined stress,43,48,43,34,79.0698,48,70.8333,9,34,34
+gazebo,hybrid,All,43,48,301,277,92.0266,336,82.4405,17,277,26
+gazebo,hybrid,Empty,43,48,43,43,100.0,48,89.5833,0,43,43
+gazebo,hybrid,Low load,43,48,43,41,95.3488,48,85.4167,1,41,41
+gazebo,hybrid,High load,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo,hybrid,Off-center,43,48,43,40,93.0233,48,83.3333,2,40,40
+gazebo,hybrid,Sliding load,43,48,43,37,86.0465,48,77.0833,5,37,37
+gazebo,hybrid,Push,43,48,43,42,97.6744,48,87.5,0,42,42
+gazebo,hybrid,Combined stress,43,48,43,33,76.7442,48,68.75,7,33,33
+gazebo,adaptive,All,43,48,301,281,93.3555,336,83.631,15,279,29
+gazebo,adaptive,Empty,43,48,43,42,97.6744,48,87.5,0,42,42
+gazebo,adaptive,Low load,43,48,43,43,100.0,48,89.5833,0,42,43
+gazebo,adaptive,High load,43,48,43,43,100.0,48,89.5833,0,43,43
+gazebo,adaptive,Off-center,43,48,43,39,90.6977,48,81.25,3,39,39
+gazebo,adaptive,Sliding load,43,48,43,40,93.0233,48,83.3333,3,39,40
+gazebo,adaptive,Push,43,48,43,40,93.0233,48,83.3333,3,40,40
+gazebo,adaptive,Combined stress,43,48,43,34,79.0698,48,70.8333,6,34,34
+gazebo_restart,cold_all,All,48,48,48,47,97.9167,48,97.9167,1,47,47
+gazebo_restart,cold_all,Original configuration,48,48,48,47,97.9167,48,97.9167,1,47,47
+gazebo_restart,cold_paired,All,43,48,43,43,100.0,43,,0,43,43
+gazebo_restart,cold_paired,Original configuration,43,48,43,43,100.0,43,,0,43,43
+gazebo_restart,fixed,All,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo_restart,fixed,Original configuration,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo_restart,hybrid,All,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo_restart,hybrid,Original configuration,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo_restart,adaptive,All,43,48,43,43,100.0,48,89.5833,0,43,43
+gazebo_restart,adaptive,Original configuration,43,48,43,43,100.0,48,89.5833,0,43,43
+gazebo_retry,cold_all,All,5,5,35,27,77.1429,35,77.1429,3,27,3
+gazebo_retry,cold_all,Empty,5,5,5,4,80.0,5,80.0,0,4,4
+gazebo_retry,cold_all,Low load,5,5,5,4,80.0,5,80.0,0,4,4
+gazebo_retry,cold_all,High load,5,5,5,5,100.0,5,100.0,0,5,5
+gazebo_retry,cold_all,Off-center,5,5,5,4,80.0,5,80.0,0,4,4
+gazebo_retry,cold_all,Sliding load,5,5,5,3,60.0,5,60.0,1,3,3
+gazebo_retry,cold_all,Push,5,5,5,4,80.0,5,80.0,0,4,4
+gazebo_retry,cold_all,Combined stress,5,5,5,3,60.0,5,60.0,2,3,3
+gazebo_two_attempts,cold_all,All,48,48,336,307,91.369,336,91.369,19,305,33
+gazebo_two_attempts,cold_all,Empty,48,48,48,47,97.9167,48,97.9167,0,47,47
+gazebo_two_attempts,cold_all,Low load,48,48,48,45,93.75,48,93.75,1,45,45
+gazebo_two_attempts,cold_all,High load,48,48,48,48,100.0,48,100.0,0,48,48
+gazebo_two_attempts,cold_all,Off-center,48,48,48,44,91.6667,48,91.6667,2,43,44
+gazebo_two_attempts,cold_all,Sliding load,48,48,48,41,85.4167,48,85.4167,6,40,41
+gazebo_two_attempts,cold_all,Push,48,48,48,46,95.8333,48,95.8333,0,46,46
+gazebo_two_attempts,cold_all,Combined stress,48,48,48,36,75.0,48,75.0,10,36,36
+gazebo_two_attempts,cold_paired,All,43,48,301,280,93.0233,301,,16,278,30
+gazebo_two_attempts,cold_paired,Empty,43,48,43,43,100.0,43,,0,43,43
+gazebo_two_attempts,cold_paired,Low load,43,48,43,41,95.3488,43,,1,41,41
+gazebo_two_attempts,cold_paired,High load,43,48,43,43,100.0,43,,0,43,43
+gazebo_two_attempts,cold_paired,Off-center,43,48,43,40,93.0233,43,,2,39,40
+gazebo_two_attempts,cold_paired,Sliding load,43,48,43,38,88.3721,43,,5,37,38
+gazebo_two_attempts,cold_paired,Push,43,48,43,42,97.6744,43,,0,42,42
+gazebo_two_attempts,cold_paired,Combined stress,43,48,43,33,76.7442,43,,8,33,33
+gazebo_two_attempts,fixed,All,43,48,301,277,92.0266,336,82.4405,20,277,30
+gazebo_two_attempts,fixed,Empty,43,48,43,42,97.6744,48,87.5,0,42,42
+gazebo_two_attempts,fixed,Low load,43,48,43,41,95.3488,48,85.4167,1,41,41
+gazebo_two_attempts,fixed,High load,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo_two_attempts,fixed,Off-center,43,48,43,40,93.0233,48,83.3333,2,40,40
+gazebo_two_attempts,fixed,Sliding load,43,48,43,38,88.3721,48,79.1667,5,38,38
+gazebo_two_attempts,fixed,Push,43,48,43,41,95.3488,48,85.4167,1,41,41
+gazebo_two_attempts,fixed,Combined stress,43,48,43,34,79.0698,48,70.8333,9,34,34
+gazebo_two_attempts,hybrid,All,43,48,301,277,92.0266,336,82.4405,17,277,26
+gazebo_two_attempts,hybrid,Empty,43,48,43,43,100.0,48,89.5833,0,43,43
+gazebo_two_attempts,hybrid,Low load,43,48,43,41,95.3488,48,85.4167,1,41,41
+gazebo_two_attempts,hybrid,High load,43,48,43,41,95.3488,48,85.4167,2,41,41
+gazebo_two_attempts,hybrid,Off-center,43,48,43,40,93.0233,48,83.3333,2,40,40
+gazebo_two_attempts,hybrid,Sliding load,43,48,43,37,86.0465,48,77.0833,5,37,37
+gazebo_two_attempts,hybrid,Push,43,48,43,42,97.6744,48,87.5,0,42,42
+gazebo_two_attempts,hybrid,Combined stress,43,48,43,33,76.7442,48,68.75,7,33,33
+gazebo_two_attempts,adaptive,All,43,48,301,281,93.3555,336,83.631,15,279,29
+gazebo_two_attempts,adaptive,Empty,43,48,43,42,97.6744,48,87.5,0,42,42
+gazebo_two_attempts,adaptive,Low load,43,48,43,43,100.0,48,89.5833,0,42,43
+gazebo_two_attempts,adaptive,High load,43,48,43,43,100.0,48,89.5833,0,43,43
+gazebo_two_attempts,adaptive,Off-center,43,48,43,39,90.6977,48,81.25,3,39,39
+gazebo_two_attempts,adaptive,Sliding load,43,48,43,40,93.0233,48,83.3333,3,39,40
+gazebo_two_attempts,adaptive,Push,43,48,43,40,93.0233,48,83.3333,3,40,40
+gazebo_two_attempts,adaptive,Combined stress,43,48,43,34,79.0698,48,70.8333,6,34,34

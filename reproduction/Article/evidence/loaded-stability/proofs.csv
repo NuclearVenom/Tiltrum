@@ -1,0 +1,15 @@
+panel,layout,eligible,launched,reaching_stop_if_continued,early_limit,interrupted,proof_pass,unstable_passes
+test,All,2956,5847,0,0,13,2875,0
+test,Low,1200,2370,0,0,1,1158,0
+test,High,1200,2387,0,0,1,1184,0
+test,Offset,278,545,0,0,4,267,0
+test,Moving,278,545,0,0,7,266,0
+test,standard,2226,4404,0,0,13,2169,0
+test,weak,730,1443,0,0,0,706,0
+gztest,All,90,179,1,1,1,88,0
+gztest,Low,39,78,0,0,0,38,0
+gztest,High,39,77,1,1,1,38,0
+gztest,Offset,6,12,0,0,0,6,0
+gztest,Moving,6,12,0,0,0,6,0
+gztest,standard,46,91,1,1,1,44,0
+gztest,weak,44,88,0,0,0,44,0

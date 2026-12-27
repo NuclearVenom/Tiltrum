@@ -1,0 +1,5 @@
+contrast,n,length,other,gained,lost,delta_pp,lo,hi
+length_only minus personal,969,6378,6382,51,55,-0.05897096,-0.3538257,0.2358838
+length_only minus nominal,969,6378,5907,507,36,6.94383,5.911838,8.005307
+length_only minus height_only,969,6378,6383,61,66,-0.0737137,-0.4131653,0.2653693
+length_only minus pooled,969,6378,5805,601,28,8.44759,7.209199,9.715465

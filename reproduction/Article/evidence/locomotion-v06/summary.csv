@@ -1,0 +1,3 @@
+group,draws,ready,qualified,assigned,starts,old_passes,new_passes,old_per_assigned,new_per_assigned
+test,320,307,293,19200,17580,15281,16043,79.58854,83.55729
+gztest,20,19,19,1200,1140,941,990,78.41667,82.5

@@ -1,0 +1,6 @@
+panel,method,assigned,fitted,front_ok,back_ok,eligible,restart,passes,tested,scheduled,scheduled_pct,eligible_pct,all_seven,stops,joint_pass,common_n,common_pass,common_pct,common_restart,common_joint
+gazebo,single,48,45,44,45,44,44,291,308,336,86.60714,94.48052,30,16,290,44,291,94.48052,44,290
+gazebo,four,48,47,47,47,47,46,302,329,336,89.88095,91.79331,29,20,301,44,286,92.85714,43,285
+gazebo,pid,48,,,,48,28,172,336,336,51.19048,51.19048,10,94,171,44,172,55.84416,28,171
+gazebo,lqr,48,,,,48,35,188,336,336,55.95238,55.95238,4,45,188,44,188,61.03896,35,188
+gazebo,rls,48,,,,48,41,247,336,336,73.5119,73.5119,15,53,245,44,247,80.19481,41,245

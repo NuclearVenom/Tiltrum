@@ -1,0 +1,2 @@
+Motion and controlled stop verified 2000 ticks
+Stale command, NaN, latched failure and disarm verified

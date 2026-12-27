@@ -1,0 +1,4 @@
+panel,assigned,fit_stops,candidates,qualified,loads,attempts,attempt_stops,early,complete_proofs,estimates,checked_commands,trials
+dev,2048,0,1991,1928,7712,7731,0,0,3800,3800,24778074,36878
+test,1536,0,1486,1442,5768,5847,0,0,2875,2875,18755117,27580
+gztest,48,0,46,45,180,179,1,1,88,88,571748,860

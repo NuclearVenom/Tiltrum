@@ -1,0 +1,11 @@
+locomotion/inputs/dev_cal.csv 96
+locomotion/inputs/gztest_cal.csv 20
+locomotion/inputs/test_cal.csv 320
+payload-capacity/inputs/gztest_cal.csv 48
+payload-capacity/inputs/learn_cal.csv 2048
+payload-capacity/inputs/test_cal.csv 1536
+loaded-stability/inputs/dev_cal.csv 2048
+loaded-stability/inputs/gztest_cal.csv 48
+loaded-stability/inputs/test_cal.csv 1536
+test 320 designs, previously matched 0
+gztest 20 designs, previously matched 0

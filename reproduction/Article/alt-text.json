@@ -1,0 +1,5 @@
+{
+  "effects": "Figure 1. Braking improves most in Gazebo. The effect for unexpected steps points in opposite directions in the two engines. The Gazebo interval for steps spans zero.",
+  "braking": "Figure 2. The curves for 0.6.0 rise earlier than the curves for 0.5.0 in both engines. Most of the 94 joint Gazebo completions reach the low-speed dwell by 1.8 seconds with the revision.",
+  "sensitivity": "Figure 3. The Gazebo brake gain falls from 41.05 points at 1.8 seconds to 12.63 points with the dwell requirement removed. The reduced-model gain falls from 21.71 to 11.95 points."
+}
