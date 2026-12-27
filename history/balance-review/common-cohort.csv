@@ -1,0 +1,22 @@
+panel,condition,fitted_robots,fixed_pass,hybrid_pass,lite_pass,adaptive_pass,hybrid_minus_fixed,lite_minus_hybrid
+new,Empty,969,966,967,965,966,1,-2
+new,Low load,969,964,965,965,966,1,0
+new,High load,969,904,949,947,959,45,-2
+new,Off-center,969,917,913,913,910,-4,0
+new,Sliding,969,920,920,924,922,0,4
+new,Push,969,955,962,958,960,7,-4
+new,Combined,969,658,713,710,714,55,-3
+fast,Empty,959,955,958,954,957,3,-4
+fast,Low load,959,957,955,956,955,-2,1
+fast,High load,959,916,946,948,954,30,2
+fast,Off-center,959,911,907,905,900,-4,-2
+fast,Sliding,959,914,919,917,922,5,-2
+fast,Push,959,950,955,952,955,5,-3
+fast,Combined,959,630,683,676,690,53,-7
+gazebo,Empty,44,,,44,44,,
+gazebo,Low load,44,,,43,44,,
+gazebo,High load,44,,,42,44,,
+gazebo,Off-center,44,,,42,41,,
+gazebo,Sliding,44,,,39,41,,
+gazebo,Push,44,,,43,42,,
+gazebo,Combined,44,,,36,35,,
