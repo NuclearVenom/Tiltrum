@@ -1,0 +1,11 @@
+panel,context,margin_pp,designs,designs_any_failure,designs_any_stop,starts,passed,stops
+test,ladder,0,1420,35,23,13810,13765,28
+test,ladder,20,1356,9,4,8642,8632,4
+test,transfer,0,1263,11,8,2878,2867,8
+test,transfer,20,1096,4,3,1911,1907,3
+test,repeats,0,1420,64,41,10336,10261,48
+gztest,ladder,0,47,6,4,468,459,7
+gztest,ladder,20,46,2,2,300,297,3
+gztest,transfer,0,42,1,1,104,103,1
+gztest,transfer,20,36,1,1,63,62,1
+gztest,repeats,0,47,9,8,336,325,10

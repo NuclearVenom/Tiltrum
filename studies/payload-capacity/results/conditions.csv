@@ -1,0 +1,23 @@
+panel,context,layout,n,baseline_pass,baseline_stop,within,within_stop,admitted,success,stops
+test,ladder,Low,5800,5752,31,5052,0,5052,5048,0
+test,ladder,High,5800,5690,92,5052,18,5052,5027,18
+test,ladder,Offset,5800,4546,1164,1853,9,1853,1840,9
+test,ladder,Moving,5800,5184,526,1853,1,1853,1850,1
+test,transfer,Low load,1450,1441,5,1220,0,1220,1220,0
+test,transfer,High load,1450,1420,23,1228,8,1228,1218,8
+test,transfer,Off-center,1450,1275,155,215,0,215,214,0
+test,transfer,Sliding load,1450,1350,77,215,0,215,215,0
+test,severe,Combined stress,1450,851,536,209,19,0,0,0
+test,unloaded,Empty,1450,1448,0,0,0,0,0,0
+test,unloaded,Push,1450,1437,3,0,0,0,0,0
+gztest,ladder,Low,192,191,1,169,1,169,168,1
+gztest,ladder,High,192,184,6,169,4,169,164,4
+gztest,ladder,Offset,192,135,56,65,1,65,64,1
+gztest,ladder,Moving,192,167,18,65,1,65,63,1
+gztest,transfer,Low load,48,48,0,40,0,40,40,0
+gztest,transfer,High load,48,46,1,41,1,41,40,1
+gztest,transfer,Off-center,48,40,6,12,0,12,12,0
+gztest,transfer,Sliding load,48,41,5,11,0,11,11,0
+gztest,severe,Combined stress,48,25,22,8,1,0,0,0
+gztest,unloaded,Empty,48,48,0,0,0,0,0,0
+gztest,unloaded,Push,48,46,1,0,0,0,0,0

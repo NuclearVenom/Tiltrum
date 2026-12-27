@@ -1,0 +1,4 @@
+panel,assigned,fitted,qualified,fit_stops,release_stops,restart_pass,stairs,mission,total
+learn,2048,1996,1938,1,0,,31008,0,37048
+test,1536,1486,1450,1,0,1450,23200,10150,39308
+gztest,48,48,48,0,0,48,768,336,1296

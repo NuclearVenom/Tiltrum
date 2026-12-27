@@ -1,0 +1,7 @@
+panel,kind,limits,starts,passes,stops,pass_pct,stop_pct,limits_failed,limits_stopped
+test,centered,1420,5680,5622,41,98.9789,0.7218,51,37
+test,shifting,1164,4656,4639,7,99.6349,0.1503,16,6
+test,both,2584,10336,10261,48,99.2744,0.4644,67,43
+gztest,centered,47,188,181,7,96.2766,3.7234,6,6
+gztest,shifting,37,148,144,3,97.2973,2.027,4,3
+gztest,both,84,336,325,10,96.7262,2.9762,10,9
