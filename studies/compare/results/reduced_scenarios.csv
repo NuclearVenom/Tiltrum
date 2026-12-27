@@ -1,0 +1,36 @@
+panel,method,scenario,passed,eligible,scheduled,common_pass,common_n
+reduced,single,Empty,928,928,1024,886,886
+reduced,single,Low load,925,928,1024,883,886
+reduced,single,High load,926,928,1024,884,886
+reduced,single,Off-center,881,928,1024,839,886
+reduced,single,Sliding load,888,928,1024,847,886
+reduced,single,Push,914,928,1024,874,886
+reduced,single,Combined stress,693,928,1024,661,886
+reduced,four,Empty,942,944,1024,884,886
+reduced,four,Low load,941,944,1024,886,886
+reduced,four,High load,931,944,1024,875,886
+reduced,four,Off-center,893,944,1024,842,886
+reduced,four,Sliding load,906,944,1024,859,886
+reduced,four,Push,927,944,1024,871,886
+reduced,four,Combined stress,685,944,1024,658,886
+reduced,pid,Empty,616,1024,1024,569,886
+reduced,pid,Low load,631,1024,1024,582,886
+reduced,pid,High load,560,1024,1024,496,886
+reduced,pid,Off-center,562,1024,1024,510,886
+reduced,pid,Sliding load,582,1024,1024,533,886
+reduced,pid,Push,593,1024,1024,547,886
+reduced,pid,Combined stress,334,1024,1024,303,886
+reduced,lqr,Empty,699,1024,1024,661,886
+reduced,lqr,Low load,745,1024,1024,700,886
+reduced,lqr,High load,707,1024,1024,649,886
+reduced,lqr,Off-center,603,1024,1024,573,886
+reduced,lqr,Sliding load,237,1024,1024,222,886
+reduced,lqr,Push,601,1024,1024,574,886
+reduced,lqr,Combined stress,132,1024,1024,126,886
+reduced,rls,Empty,881,1024,1024,811,886
+reduced,rls,Low load,910,1024,1024,833,886
+reduced,rls,High load,866,1024,1024,773,886
+reduced,rls,Off-center,788,1024,1024,729,886
+reduced,rls,Sliding load,737,1024,1024,693,886
+reduced,rls,Push,842,1024,1024,786,886
+reduced,rls,Combined stress,338,1024,1024,328,886

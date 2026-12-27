@@ -1,0 +1,24 @@
+{
+  "name": "commission4",
+  "files": 2,
+  "samples": 8800,
+  "objectBytes": 507,
+  "stackObserved": 748,
+  "setupStackObserved": 31,
+  "medianUs": 1412.9375,
+  "p99Us": 4176.625,
+  "maxUs": 4382.0625,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 356,
+    "1500": 2307,
+    "2000": 4000,
+    "2500": 4000,
+    "3000": 4000,
+    "3500": 4045,
+    "4000": 8800
+  }
+}

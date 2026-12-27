@@ -1,0 +1,24 @@
+{
+  "name": "rls",
+  "files": 14,
+  "samples": 28000,
+  "objectBytes": 128,
+  "stackObserved": 95,
+  "setupStackObserved": 89,
+  "medianUs": 559,
+  "p99Us": 1222.25,
+  "maxUs": 1250.0625,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 0,
+    "2500": 0,
+    "3000": 0,
+    "3500": 0,
+    "4000": 1890
+  }
+}

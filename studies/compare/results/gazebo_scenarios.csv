@@ -1,0 +1,36 @@
+panel,method,scenario,passed,eligible,scheduled,common_pass,common_n
+gazebo,single,Empty,44,44,48,44,44
+gazebo,single,Low load,44,44,48,44,44
+gazebo,single,High load,43,44,48,43,44
+gazebo,single,Off-center,42,44,48,42,44
+gazebo,single,Sliding load,44,44,48,44,44
+gazebo,single,Push,43,44,48,43,44
+gazebo,single,Combined stress,31,44,48,31,44
+gazebo,four,Empty,47,47,48,44,44
+gazebo,four,Low load,47,47,48,44,44
+gazebo,four,High load,46,47,48,43,44
+gazebo,four,Off-center,43,47,48,41,44
+gazebo,four,Sliding load,44,47,48,42,44
+gazebo,four,Push,46,47,48,44,44
+gazebo,four,Combined stress,29,47,48,28,44
+gazebo,pid,Empty,29,48,48,29,44
+gazebo,pid,Low load,30,48,48,30,44
+gazebo,pid,High load,24,48,48,24,44
+gazebo,pid,Off-center,24,48,48,24,44
+gazebo,pid,Sliding load,26,48,48,26,44
+gazebo,pid,Push,29,48,48,29,44
+gazebo,pid,Combined stress,10,48,48,10,44
+gazebo,lqr,Empty,33,48,48,33,44
+gazebo,lqr,Low load,35,48,48,35,44
+gazebo,lqr,High load,37,48,48,37,44
+gazebo,lqr,Off-center,30,48,48,30,44
+gazebo,lqr,Sliding load,14,48,48,14,44
+gazebo,lqr,Push,32,48,48,32,44
+gazebo,lqr,Combined stress,7,48,48,7,44
+gazebo,rls,Empty,42,48,48,42,44
+gazebo,rls,Low load,42,48,48,42,44
+gazebo,rls,High load,38,48,48,38,44
+gazebo,rls,Off-center,35,48,48,35,44
+gazebo,rls,Sliding load,35,48,48,35,44
+gazebo,rls,Push,40,48,48,40,44
+gazebo,rls,Combined stress,15,48,48,15,44

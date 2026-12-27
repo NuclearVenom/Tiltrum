@@ -1,0 +1,24 @@
+{
+  "name": "fourfit",
+  "files": 2,
+  "samples": 4000,
+  "objectBytes": 326,
+  "stackObserved": 114,
+  "setupStackObserved": 108,
+  "medianUs": 2810,
+  "p99Us": 3482.5625,
+  "maxUs": 3646.9375,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 31,
+    "2000": 819,
+    "2500": 4000,
+    "3000": 4000,
+    "3500": 4000,
+    "4000": 4000
+  }
+}

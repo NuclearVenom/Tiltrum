@@ -1,0 +1,1 @@
+Matched staged qualifications and profile bytes on 1024 designs. Single 928, four 944. Invalid profile, disarm and fault tests passed.

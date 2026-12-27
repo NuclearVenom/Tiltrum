@@ -1,0 +1,10 @@
+   text	   data	    bss	    dec	    hex	filename
+  28250	    184	    528	  28962	   7122	../build/uno/commission1.elf
+  30130	    168	    570	  30868	   7894	../build/uno/commission4.elf
+  17988	    126	     71	  18185	   4709	../build/uno/four.elf
+  19412	    326	     87	  19825	   4d71	../build/uno/fourfit.elf
+   4792	     78	     71	   4941	   134d	../build/uno/lqr.elf
+  18042	      0	    401	  18443	   480b	../build/uno/onefit.elf
+   4884	     78	     71	   5033	   13a9	../build/uno/pid.elf
+   7738	    128	     71	   7937	   1f01	../build/uno/rls.elf
+  17976	    126	     71	  18173	   46fd	../build/uno/single.elf
