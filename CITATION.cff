@@ -3,6 +3,7 @@ message: "Please cite the software version and the study or data files used. If 
 title: "Tiltrum: A Lightweight Adaptive Balancing Framework for Two-Wheeled Robots with Single-Parameter Calibration"
 type: software
 version: "0.6.0"
+date-released: "2026-12-28"
 authors:
   - given-names: Ranasurya
     family-names: Ghosh

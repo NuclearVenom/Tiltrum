@@ -1,6 +1,6 @@
 # Tiltrum development history
 
-The Git history imports retained project snapshots in development order. Commit times reflect the import. Each numbered tag contains the original controller source and examples for that version. Packaging and documentation accompany the final tag.
+The Git history imports retained project snapshots in development order. Commit times reflect the import. Each numbered Arduino ZIP below contains the original controller source and examples for that version.
 
 ## Arduino releases
 
