@@ -1,0 +1,106 @@
+panel,method,condition,scheduled,tested,success,stops
+reduced,legacy,Empty,1024,928,928,0
+reduced,legacy,Low load,1024,928,925,0
+reduced,legacy,High load,1024,928,926,2
+reduced,legacy,Off-center,1024,928,881,34
+reduced,legacy,Sliding load,1024,928,888,15
+reduced,legacy,Push,1024,928,914,0
+reduced,legacy,Combined stress,1024,928,693,174
+reduced,single,Empty,1024,954,954,0
+reduced,single,Low load,1024,954,950,3
+reduced,single,High load,1024,954,944,3
+reduced,single,Off-center,1024,954,901,44
+reduced,single,Sliding load,1024,954,917,26
+reduced,single,Push,1024,954,941,1
+reduced,single,Combined stress,1024,954,697,205
+reduced,four,Empty,1024,944,942,0
+reduced,four,Low load,1024,944,941,3
+reduced,four,High load,1024,944,931,3
+reduced,four,Off-center,1024,944,893,40
+reduced,four,Sliding load,1024,944,906,23
+reduced,four,Push,1024,944,927,0
+reduced,four,Combined stress,1024,944,685,212
+gazebo,legacy,Empty,48,44,44,0
+gazebo,legacy,Low load,48,44,44,0
+gazebo,legacy,High load,48,44,43,1
+gazebo,legacy,Off-center,48,44,42,2
+gazebo,legacy,Sliding load,48,44,44,0
+gazebo,legacy,Push,48,44,43,1
+gazebo,legacy,Combined stress,48,44,31,12
+gazebo,single,Empty,48,45,45,0
+gazebo,single,Low load,48,45,44,0
+gazebo,single,High load,48,45,44,1
+gazebo,single,Off-center,48,45,42,3
+gazebo,single,Sliding load,48,45,44,1
+gazebo,single,Push,48,45,43,2
+gazebo,single,Combined stress,48,45,31,13
+gazebo,four,Empty,48,47,47,0
+gazebo,four,Low load,48,47,47,0
+gazebo,four,High load,48,47,46,1
+gazebo,four,Off-center,48,47,43,2
+gazebo,four,Sliding load,48,47,44,2
+gazebo,four,Push,48,47,46,1
+gazebo,four,Combined stress,48,47,29,14
+fresh,legacy,Empty,1024,925,924,0
+fresh,legacy,Low load,1024,925,924,0
+fresh,legacy,High load,1024,925,922,2
+fresh,legacy,Off-center,1024,925,892,27
+fresh,legacy,Sliding load,1024,925,896,13
+fresh,legacy,Push,1024,925,914,1
+fresh,legacy,Combined stress,1024,925,679,184
+fresh,single,Empty,1024,959,956,1
+fresh,single,Low load,1024,959,955,1
+fresh,single,High load,1024,959,949,7
+fresh,single,Off-center,1024,959,912,39
+fresh,single,Sliding load,1024,959,922,24
+fresh,single,Push,1024,959,945,1
+fresh,single,Combined stress,1024,959,695,210
+fresh,four,Empty,1024,947,946,0
+fresh,four,Low load,1024,947,945,1
+fresh,four,High load,1024,947,932,7
+fresh,four,Off-center,1024,947,903,36
+fresh,four,Sliding load,1024,947,917,18
+fresh,four,Push,1024,947,931,0
+fresh,four,Combined stress,1024,947,684,219
+weak,legacy,Empty,512,419,419,0
+weak,legacy,Low load,512,419,417,2
+weak,legacy,High load,512,419,416,1
+weak,legacy,Off-center,512,419,352,62
+weak,legacy,Sliding load,512,419,379,33
+weak,legacy,Push,512,419,417,0
+weak,legacy,Combined stress,512,419,173,227
+weak,single,Empty,512,491,490,0
+weak,single,Low load,512,491,483,5
+weak,single,High load,512,491,476,12
+weak,single,Off-center,512,491,390,93
+weak,single,Sliding load,512,491,411,71
+weak,single,Push,512,491,485,0
+weak,single,Combined stress,512,491,179,292
+weak,four,Empty,512,480,479,0
+weak,four,Low load,512,480,475,3
+weak,four,High load,512,480,470,7
+weak,four,Off-center,512,480,397,79
+weak,four,Sliding load,512,480,404,66
+weak,four,Push,512,480,472,3
+weak,four,Combined stress,512,480,170,296
+gzweak,legacy,Empty,48,41,41,0
+gzweak,legacy,Low load,48,41,41,0
+gzweak,legacy,High load,48,41,41,0
+gzweak,legacy,Off-center,48,41,35,4
+gzweak,legacy,Sliding load,48,41,37,3
+gzweak,legacy,Push,48,41,41,0
+gzweak,legacy,Combined stress,48,41,13,26
+gzweak,single,Empty,48,47,46,1
+gzweak,single,Low load,48,47,46,1
+gzweak,single,High load,48,47,46,1
+gzweak,single,Off-center,48,47,39,5
+gzweak,single,Sliding load,48,47,39,6
+gzweak,single,Push,48,47,46,1
+gzweak,single,Combined stress,48,47,13,32
+gzweak,four,Empty,48,47,47,0
+gzweak,four,Low load,48,47,46,1
+gzweak,four,High load,48,47,46,1
+gzweak,four,Off-center,48,47,41,5
+gzweak,four,Sliding load,48,47,40,5
+gzweak,four,Push,48,47,46,0
+gzweak,four,Combined stress,48,47,12,32

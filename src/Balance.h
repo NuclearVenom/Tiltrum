@@ -291,6 +291,7 @@ public:
         state.uw=state.uu*p.response;
     }
     void suppressChatter(bool enable){state.suppress=enable;}
+    void fallback(float preset){state.response=preset;}
     uint16_t updates() const {return state.updates;}
     // Equivalent fore-aft balance offset and rate. Positive is a forward load.
     // Effective angle includes grade, IMU bias and external force residuals.

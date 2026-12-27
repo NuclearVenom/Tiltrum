@@ -23,6 +23,8 @@ private:
     SingleDrive drive;
     Release release;
 public:
+    bool recoveryActive() const{return state==Fit && fit.rescueTick;}
+    bool recoveryUsed() const{return fit.rescueTick!=0;}
     Stage stage() const{return state;}
     bool running() const{return state==Fit||state==Front||state==Back;}
     void abort(){state=Failed;}
@@ -37,16 +39,17 @@ public:
     Output tick(float th,float w,float v,float x,float z,float yaw,bool healthy){
         if(!healthy){abort();return {};}
         if(!running())return {};
-        if(!(fabsf(th)<.52f && fabsf(x)<.75f && isfinite(w) && isfinite(v)
-             && isfinite(z) && isfinite(yaw))){abort();return {};}
         if(state==Fit){
             auto m=fit.update(th,w,v,x,z,yaw);
+            if(fit.tripped){abort();return {};}
             if(fit.ticks==2000){
                 state=fit.finish(candidate)==SingleFit::Ready?WaitFront:Failed;
                 return {};
             }
             return {m.left,m.right};
         }
+        if(!(fabsf(th)<.52f && fabsf(x)<.75f && isfinite(w) && isfinite(v)
+             && isfinite(z) && isfinite(yaw))){abort();return {};}
         auto m=drive.update(th,w,v,x,z,yaw);
         int direction=state==Front?1:-1;
         release.observe(th,w,v,x,drive.warning());

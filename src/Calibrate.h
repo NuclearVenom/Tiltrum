@@ -77,8 +77,8 @@ struct Length {
 };
 static_assert(sizeof(Length)==4,"single float profile");
 #include "FitSettings.inc"
-struct SingleFit:Fit<LengthOnly>{
-    SingleFit(){
+struct LegacyFit:Fit<LengthOnly>{
+    LegacyFit(){
         robot.balance.initialize({.30f,fitDrive,62.f,0.f});
         robot.balance.suppressChatter(earlySettle);
     }
@@ -87,6 +87,33 @@ struct SingleFit:Fit<LengthOnly>{
         Status status=Fit<LengthOnly>::finish(p);
         out.metres=status==Ready?p.length:0;
         return status;
+    }
+};
+}
+namespace tw {
+// This mode changes feedback during the fit only. No additional fitted
+// coefficient is created. A stopped fit cannot resume or publish.
+struct SingleFit : LegacyFit {
+    uint16_t rescueTick=0;
+    bool tripped=false;
+    Motors update(float pitch,float rate,float speed,float distance,float gyroZ,float encYaw){
+        if(tripped)return {};
+        if(!(fabsf(pitch)<.19f && fabsf(distance)<.45f &&
+             isfinite(rate) && isfinite(speed) && isfinite(gyroZ) && isfinite(encYaw))){
+            tripped=true;
+            unsafe=true;
+            return {};
+        }
+        if(!rescueTick && fabsf(distance)>.120f && robot.balance.estimatedLength()>.28f){
+            rescueTick=ticks+1;
+            robot.balance.fallback(rescueDrive);
+            probing=false;
+        }
+        return LegacyFit::update(pitch,rate,speed,distance,gyroZ,encYaw);
+    }
+    Status finish(Length& out) const{
+        if(tripped){out={};return Unsafe;}
+        return LegacyFit::finish(out);
     }
 };
 }
