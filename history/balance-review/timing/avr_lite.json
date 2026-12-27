@@ -1,0 +1,24 @@
+{
+  "name": "lite",
+  "files": 14,
+  "samples": 28000,
+  "objectBytes": 126,
+  "stackObserved": 90,
+  "setupStackObserved": 358,
+  "medianUs": 766.1875,
+  "p99Us": 935.9375,
+  "maxUs": 955.625,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 0,
+    "2500": 0,
+    "3000": 0,
+    "3500": 0,
+    "4000": 0
+  }
+}

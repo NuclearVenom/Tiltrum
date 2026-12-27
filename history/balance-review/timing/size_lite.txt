@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  20044	    126	     49	  20219	   4efb	../build/avr/lite.elf

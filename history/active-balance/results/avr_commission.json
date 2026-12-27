@@ -1,0 +1,24 @@
+{
+  "name": "commission",
+  "files": 13,
+  "samples": 57200,
+  "objectBytes": 507,
+  "stackObserved": 748,
+  "setupStackObserved": 31,
+  "medianUs": 1302.875,
+  "p99Us": 4046.375,
+  "maxUs": 4386.375,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 790,
+    "1500": 15018,
+    "2000": 26000,
+    "2500": 26000,
+    "3000": 26000,
+    "3500": 26089,
+    "4000": 57200
+  }
+}

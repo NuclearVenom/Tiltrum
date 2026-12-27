@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two-wheel balance · Commissioning study</title>
+<style>
+:root{--bg:#f4f5f1;--ink:#162f39;--muted:#506470;--line:#d5e0df;--accent:#006c60;--red:#a54421;--sand:#fbf1df;--blue:#526e8d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:44px 24px 80px}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(32px,4.5vw,52px);line-height:1.05;letter-spacing:-.043em;max-width:890px}
+h2{font-size:23px;letter-spacing:-.024em;line-height:1.22}
+h3{font-size:17px;margin-top:20px}
+p{max-width:85ch}.kicker{font-size:12px;font-weight:780;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.sub,small,label,.note{color:var(--muted)}small,label,.note{font-size:14px}
+.box{background:#fff;padding:24px 26px;border:1px solid var(--line);border-radius:12px;margin:16px 0;min-width:0}
+select,button,input{font:600 14px system-ui;color:var(--ink);border:1px solid #b9c8ca;border-radius:7px;background:#fff;padding:10px 12px;min-height:42px;max-width:100%}
+button,select{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+select{margin-left:8px}
+.row,.switch,.inline{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row{justify-content:space-between;margin-bottom:12px}
+#toolbar{margin:26px 0 12px}.switch{gap:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-radius:10px;overflow:hidden;background:var(--ink);color:#f9faf7}
+.card{padding:22px 24px;border-right:1px solid #42616c}
+.card b{display:block;font-size:clamp(29px,3.5vw,44px);line-height:1.13;letter-spacing:-.035em;margin:9px 0;color:#a4eddb}
+.card:last-child b{color:#ffd498}
+.card small{color:#e1e8e9;font-size:14px}
+.message{padding:13px 16px;border-left:3px solid var(--accent);background:#eef7f3;color:#19433f;margin:16px 0 4px;font-size:15px}
+.table{overflow:auto}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px}
+td,th{padding:11px 13px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:13px;color:var(--muted);font-weight:640}
+td:first-child,th:first-child{text-align:left;padding-left:5px}
+tr:last-child td{border:0}tr.pick{color:var(--accent);font-weight:700;background:#f0f8f5}
+.barrow{display:grid;grid-template-columns:135px 1fr 150px;gap:14px;align-items:center;font-size:14px;padding:8px 0}
+.tracks{display:grid;gap:4px}.track{background:#e9edeb;height:9px;border-radius:2px;overflow:hidden}
+.fill{height:100%;background:var(--blue)}.fill.green{background:var(--accent)}
+.values{font-size:13px;text-align:right}.values b{color:var(--accent)}
+.legend{color:var(--muted);font-size:14px;margin:10px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--blue);margin-right:5px}.dot.green{background:var(--accent);margin-left:14px}
+code,pre{font:14px/1.65 ui-monospace,monospace}
+pre{background:#132f39;color:#e3fff5;border-radius:8px;padding:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.blue{color:var(--blue)}.fail{color:var(--red)}.pass{color:var(--accent)}
+input[type=range]{padding:0;flex:1;min-width:150px;accent-color:var(--accent)}
+#num{width:94px}.note:last-child{margin-bottom:0}
+@media (max-width:690px){
+main{padding:26px 12px 58px}.box{padding:18px 14px}.cards{grid-template-columns:1fr}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid #42616c;border-right:0;padding:13px 15px}
+.card small{grid-column:1/-1}.card b{margin:2px 0;font-size:27px}
+select{margin:4px 0 0 0;display:block}.barrow{grid-template-columns:84px 1fr 90px;gap:9px;font-size:13px}.values{font-size:12px}
+td,th{padding:9px}h2{font-size:20px}
+}
+</style></head>
+<body><main>
+<style>
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.outcome{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.outcome span{font-size:13px;font-weight:550;padding:5px 9px;background:#ecf6f2;border-radius:6px}
+.outcome span.fail{background:#fff1e9}
+#cards{margin-bottom:8px}
+#beats{background:#fbf2df;border-color:#b37722;color:#543914}
+#cost{margin:15px 0}
+#budget{min-width:80px}
+small{display:block}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d58323}
+@media(max-width:740px){.split{grid-template-columns:1fr;gap:0} .box{margin:12px 0} #bars .barrow{font-size:12px}}
+</style>
+<p class="kicker">Two-wheel control &nbsp; / &nbsp; Arduino Uno &nbsp; / &nbsp; 200 Hz</p>
+<h1>Can the robot balance after a reflash?</h1>
+<p class="sub">Each simulated robot gets 10 seconds to learn, then two supervised releases in opposite directions. Only four numbers survive the restart. The tests below measure how often the robot balances again and how it handles a different task.</p>
+<div class="row" id="toolbar"><div class="switch" id="tabs">
+<button data-group="new" aria-pressed="true">Unseen robots</button>
+<button data-group="fast" aria-pressed="false">Previous robots</button>
+<button data-group="gazebo" aria-pressed="false">ROS 2 + Gazebo</button>
+</div><label>Controller<select id="mode"></select></label></div>
+<p class="note" id="intro"></p>
+<div class="cards" id="cards" aria-live="polite"></div>
+<p class="note" id="explain"></p>
+<article class="box">
+<h2>Which robots get a profile?</h2>
+<div class="split">
+<div><h3>1 &nbsp; Learn on the unloaded robot</h3><div class="table"><table><thead><tr><th>Calibration</th><th>Profiles fitted</th></tr></thead><tbody id="fits"></tbody></table></div><p id="probe" class="note"></p></div>
+<div><h3>2 &nbsp; Test both directions</h3><div class="table"><table><thead><tr><th>Supervised release</th><th>Passed</th></tr></thead><tbody id="gate"></tbody></table></div><p class="note" id="screen"></p></div>
+</div>
+<p class="message" id="restart"></p>
+</article>
+<article class="box">
+<div class="row"><h2>Seven changed conditions</h2><label>Count<select id="scope"><option value="approved">Approved robots</option><option value="all">Every robot offered calibration</option></select></label></div>
+<div id="bars"></div>
+<div class="legend" id="legend"></div>
+<p class="message" id="beats"></p>
+<h3>Comparison across all planned starts</h3>
+<div class="table"><table><thead><tr><th>Workflow</th><th>Profiles</th><th>Passes</th><th>Success</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="note" id="paired"></p>
+<p class="note">A missing profile counts as zero passes in the comparison. Cold starts use the original fully adaptive controller, which needs no profile and uses more processing time. The 95% interval resamples whole designs, keeping the seven related trials together.</p>
+</article>
+<article class="box">
+<div class="row"><h2>Inspect an individual robot</h2><label>Design index <input type="number" id="num" min="0" value="0"></label></div>
+<div class="inline"><button id="prev" aria-label="Previous robot">−</button><input id="range" aria-label="Robot index" type="range" min="0" value="0"><button id="next" aria-label="Next robot">+</button></div>
+<p class="note" id="spec"></p>
+<div id="detail"></div>
+<small>Example parameters are specific to the selected simulation. The stored values describe effective pitch length, drive response, yaw gain and motor imbalance. A real robot needs its own supervised calibration and independent motor cutoff.</small>
+</article>
+<article class="box">
+<p class="kicker">AVR instruction replay &nbsp; / &nbsp; 16 MHz</p>
+<h2>What fits in a 5 ms update?</h2>
+<p class="note">Recorded Gazebo inputs run through ATmega328P binaries. The slider adds the same hypothetical workload to every update. It does not change the simulated trajectory.</p>
+<div class="inline" id="cost"><label for="budget">Other tasks</label><input type="range" id="budget" min="0" max="4000" step="500" value="1000"><b id="time"></b></div>
+<div class="table"><table><thead><tr><th>Build</th><th>Median</th><th>99th</th><th>Peak</th><th>Over 5 ms</th><th>Flash</th><th>Static RAM</th></tr></thead><tbody id="cycles"></tbody></table></div>
+<p class="message" id="headroom"></p>
+<p class="note">Times are milliseconds per controller update. Flash and static RAM are bytes in separate Arduino core link tests with placeholder inputs. Native Q13 timing uses preconverted inputs. Its memory usage depends on the adapter. The combined image includes both calibration and validation using special size flags. No hardware was connected. Sensor transport, fusion, interrupts, stack and motor drivers need additional space or time.</p>
+</article>
+<article class="box">
+<p class="kicker">Separate follow-up &nbsp; / &nbsp; Gazebo robot 32</p>
+<h2>A restart failure after two successful checks</h2>
+<p>This robot crossed 35° of pitch error 1.725 seconds after a fresh release. We held the initial lean constant and repeated the test with seven sensor noise seeds at each of five starting gear positions. The first column includes the original failing combination.</p>
+<div class="table"><table><thead><tr><th>Passes by gear position</th><th>Original (+0.596)</th><th>−0.95</th><th>−0.45</th><th>0</th><th>+0.95</th><th>Total</th></tr></thead><tbody id="diagnostic"></tbody></table></div>
+<p class="note">A position of zero is the center of the backlash gap. This follow-up concerns one selected design and is excluded from the headline scores.</p>
+<button id="see32">Inspect Gazebo robot 32</button>
+</article>
+<article class="box">
+<h2>How to interpret the scores</h2>
+<p>Each restart runs for 10 seconds. A pass requires peak travel within 0.75 m, then final-second RMS pitch error within 2°, speed within 0.06 m/s and displacement within 0.10 m. A run stops above 35° of pitch error or roll, or beyond 3 m of travel. Yaw is tracked separately.</p>
+<p class="note">The seven scenarios vary battery voltage, delay, traction, inclination and initial lean. Combined stress adds a shifting payload, a push, weak motors and poorer grip. The reduced model omits roll and lateral slip. The independent Gazebo sample includes 3D contact. Neither models the full electronics, thermal behavior or a real floor. No real-world rate can be inferred from these trials alone.</p>
+</article>
+<footer class="note" id="total"></footer>
+</main>
+<script>
+const DATA=/*DATA*/;
+const $=id=>document.getElementById(id), put=(id,s)=>$(id).innerHTML=s;
+const count=n=>n.toLocaleString('en-US'), pct=(p,n)=>(100*p/n).toFixed(2)+'%', ratio=(p,n)=>count(p)+' / '+count(n);
+const names={lite:'Lite · fixed point',float:'Fully adaptive',hybrid:'Hybrid · floating point',fixed:'Frozen estimates'};
+const titles={new:'New reduced-model designs',fast:'Matched reduced-model designs from the previous study',gazebo:'Independent 3D designs from the previous study, ROS 2 Jazzy and Gazebo Harmonic'};
+const desc={lite:'Only drive response keeps learning after export. The controller uses Q13 integer inputs internally.',float:'All four parameter estimates keep adapting.',hybrid:'Only drive response keeps adapting. The controller uses the floating-point predictor.',fixed:'The four learned parameters stay fixed. Control filters and recovery logic remain live.'};
+let group='new',selected='lite',study,score;
+const card=(label,p,n,more)=>'<div class="card">'+label+'<b>'+pct(p,n)+'</b><small>'+ratio(p,n)+' '+more+'</small></div>';
+const row=(items,active=false)=>'<tr class="'+(active?'pick':'')+'">'+items.map(i=>'<td>'+i+'</td>').join('')+'</tr>';
+function select(g) {
+ group=g;study=DATA.groups[g];
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===g));
+ if(!study.modes[selected])selected='lite';
+ put('mode',Object.keys(study.modes).map(m=>'<option value="'+m+'">'+names[m]+'</option>').join(''));
+ $('mode').value=selected;$('range').max=$('num').max=study.n-1;$('num').value=0;draw();
+}
+function draw(){
+ const n=study.n,fit=study.fit,s=score=study.modes[selected],a=s.approved;
+ put('intro',titles[group]+' · '+count(n)+' robots. '+desc[selected]);
+ put('cards',card('Restart as calibrated',s.restarts,a,'approved robots')+card('Changed conditions',s.passes,s.trials,'approved starts')+card('Full workflow',s.passes,n*7,'planned starts'));
+ put('explain',count(a)+' robots qualified for export. '+count(s.all_seven)+' of those passed all seven changed conditions. The first two scores include only robots that qualified.');
+ put('fits',row(['Original passive fit',ratio(fit.passive.candidates,n)])+row(['With settling control',ratio(fit.settle.candidates,n)])+row(['Plus targeted probes',ratio(s.candidates,n)],true));
+ put('probe','Compared with settling alone, probes added '+study.added+' candidates and lost '+study.lost+'. The robot received small drive or steering pulses only when estimates lacked sufficient updates and motion stayed within limits.');
+ put('gate',row(['Forward, +3.5°',ratio(s.front,s.candidates)])+row(['Backward, −3.5°',ratio(s.back,s.candidates)])+row(['Cleared both',ratio(a,s.candidates)],true));
+ put('screen','The two releases excluded '+(s.candidates-a)+' candidates. Simulation-only tests on these excluded profiles produced '+s.screened_passes+' passes and '+s.screened_fails+' failures under changed conditions.');
+ put('restart','The restart used fresh noise and gear positions, with the opposite lean to calibration. '+count(s.restarts)+' of '+count(a)+' approved robots passed. Counting every initial attempt, that is '+pct(s.restarts,n)+'.');
+ const line=(title,a,p,key)=>row([title,a,ratio(p,7*n),pct(p,7*n)],key===selected);
+ put('scores',line('Cold start','–',study.cold)+line('Previous calibration',fit.passive.candidates,study.prior)+Object.entries(study.modes).map(([k,v])=>line(names[k],v.approved,v.passes,k)).join(''));
+ const v=DATA.pairs.find(p=>p.group===group&&p.comparison===selected+' vs previous (all)');
+ const fmt=x=>(x>0?'+':'')+x.toFixed(2);
+ put('paired','Compared with the previous workflow, '+names[selected]+' gained '+v.wins+' starts and lost '+v.losses+'. The change was '+fmt(v.point_change)+' percentage points (95% interval '+fmt(v.low95)+' to '+fmt(v.high95)+').');
+ bars();robot(+$('num').value);
+}
+function bars(){
+ const all=$('scope').value==='all',s=score,den=all?study.n:s.approved;
+ const bar=(a,c)=>'<div class="track"><div class="fill '+c+'" style="width:'+100*a/den+'%"></div></div>';
+ put('bars',s.scenarios.map(i=>'<div class="barrow"><span>'+i.scenario+'</span><div class="tracks">'+bar(i.passes,'green')+(all?bar(i.prior,''):'')+'</div><div class="values"><b>'+i.passes+' · '+pct(i.passes,den)+'</b>'+(all?'<br>'+i.prior+' · '+pct(i.prior,den):'')+'</div></div>').join(''));
+ put('legend','Passes per '+count(den)+' robots &nbsp; <span class="dot green"></span>'+names[selected]+(all?' &nbsp; <span class="dot"></span>Previous calibration':''));
+ const hardest=s.scenarios.reduce((p,q)=>p.passes<q.passes?p:q);
+ put('beats','Of '+(s.trials-s.passes)+' failed starts after approval, '+s.stops+' ended at the stop limit. The '+hardest.scenario.toLowerCase()+' scenario accounted for '+(s.approved-hardest.passes)+' failures, including '+hardest.stops+' stops.');
+}
+function robot(i){
+ i=Math.max(0,Math.min(study.n-1,Math.round(i)||0));$('range').value=$('num').value=i;
+ const [mass,h,r,l,status,profile,modes]=study.robots[i];
+ put('spec','Robot '+i+' &nbsp; · &nbsp; '+mass+' kg body &nbsp; · &nbsp; '+h+' mm center height &nbsp; · &nbsp; '+r+' mm wheel radius &nbsp; · &nbsp; '+l+'° gear play');
+ const obs=modes[selected];
+ if(!obs || obs[0]!=='11')return put('detail','<p class="fail">Export blocked. '+(!obs?'Calibration outcome was '+status.replaceAll('_',' ')+'.':'Release checks failed for '+(['forward','backward'].filter((x,j)=>obs[0][j]==='0').join(' and '))+'.')+'</p>');
+ const chip=(v,n)=>'<span class="'+(v==='1'?'pass':'fail')+'">'+n+' · '+(v==='1'?'pass':v==='x'?'stop':'miss')+'</span>';
+ put('detail','<div class="outcome">'+chip(obs[1],'Restart')+score.scenarios.map((x,j)=>chip(obs[2][j],x.scenario)).join('')+'</div><pre id="profile">// Simulation only · '+names[selected]+'\nconstexpr tw::Profile robotProfile = {\n  '+profile.map(x=>x.toExponential(9)+'f').join(',\n  ')+'\n};</pre>');
+}
+function timing(){
+ const b=+$('budget').value, t=DATA.timings;
+ put('time',(b/1000).toFixed(1)+' ms');
+ const labels={commission:'Fit + both releases',cal:'Fit only',adaptive:'Fully adaptive',compact:'Lite · size (-Os)',lite:'Lite · speed (-O2)',native:'Lite · native Q13 (-O2)'};
+ put('cycles',Object.entries(t).map(([k,v])=>row([labels[k],...[v.medianUs,v.p99Us,v.maxUs].map(x=>(x/1000).toFixed(3)),'<span class="'+(v.overruns[b]?'fail':'pass')+'">'+ratio(v.overruns[b],v.samples)+'</span>',v.flash?count(v.flash):'–',v.ram?count(v.ram):'–'],k==='lite')).join(''));
+ put('headroom','The optimized Lite loop leaves '+((5000-t.lite.maxUs-b)/1000).toFixed(3)+' ms after the selected workload at its observed peak. The combined commissioning image leaves '+count(32256-t.commission.flash)+' bytes of Uno application flash before the hardware adapter is added.');
+}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>select(b.dataset.group);
+$('mode').onchange=e=>{selected=e.target.value;draw()};
+$('scope').onchange=bars;$('num').onchange=e=>robot(+e.target.value);$('range').oninput=e=>robot(+e.target.value);
+$('next').onclick=()=>robot(+$('num').value+1);$('prev').onclick=()=>robot(+$('num').value-1);$('budget').oninput=timing;
+put('total',count(Object.values(DATA.groups).reduce((a,b)=>a+b.rollouts,0))+' simulated runs across calibration, validation, deployment, baselines and sensitivity tests. Repeated runs on a robot share its physical design.');
+put('diagnostic',Object.entries(DATA.diag).map(([k,v])=>row([names[k],...v.map(a=>ratio(a,7)),ratio(v.reduce((a,b)=>a+b,0),35)],k==='lite')).join(''));
+$('see32').onclick=()=>{selected='lite';select('gazebo');robot(32);$('spec').scrollIntoView({block:'center'})};
+select('new');timing();
+</script></body></html>

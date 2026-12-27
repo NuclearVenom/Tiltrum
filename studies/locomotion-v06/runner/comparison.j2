@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiltrum 0.6.0 · Paired locomotion tests</title>
+<style>
+*{box-sizing:border-box} :root{--dark:#102f42;--ink:#14394b;--muted:#44606e;--green:#006d64;--light:#e5f4f0;--rule:#cadadd;--red:#a94626;--orange:#ec965e}
+body{margin:0;color:var(--ink);font:15px/1.39 'Liberation Sans',Arial,sans-serif;background:#e3eaeb;font-variant-numeric:tabular-nums}
+section{position:relative;max-width:794px;min-height:1122px;background:white;margin:24px auto;padding:38px 44px 88px}
+header,footer,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,footer,.label{font-size:11.5px;letter-spacing:1.65px;font-weight:700;text-transform:uppercase}
+header{border-top:4px solid var(--dark);padding:13px 0 23px}header b,.label,.green{color:var(--green)}
+footer{position:absolute;left:44px;right:44px;bottom:27px;padding-top:12px;border-top:1px solid var(--rule);color:var(--muted)}
+h1,h2,h3,p{margin:0}h1,h2{font-size:37px;line-height:1.08;letter-spacing:-1.15px;color:var(--dark)}h2{font-size:33px}h3{margin:23px 0 6px;font-size:19px;line-height:1.22;letter-spacing:-.4px}
+p{margin-top:8px}.intro{font-size:17px;color:var(--muted);margin:10px 0 19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:var(--light);padding:17px}
+.stat{font-size:39px;font-weight:bold;letter-spacing:-1.35px;color:var(--green);line-height:1.23;margin:4px 0}
+.small{font-size:13.4px;line-height:1.4;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 12px}
+td,th{padding:7px 6px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+td:first-child,th:first-child{text-align:left;font-weight:700}th{font-size:12px;color:var(--muted);background:#edf3f4}.note{border-left:4px solid var(--orange);background:#fff3e9;padding:13px 16px;margin-top:18px}.note b,.red{color:var(--red)}
+.kpi{display:flex;gap:14px;justify-content:space-between;margin:9px 0 7px}
+.base,.new{height:8px;border-radius:1px;background:#8096a1;margin:4px 0}.new{background:#00766b}
+select{color:var(--ink);padding:6px 8px;border:1px solid var(--rule);border-radius:4px;font:700 14px 'Liberation Sans',Arial;background:white}
+.case{background:#f1f6f6;padding:14px 16px}.case strong{font-size:22px}
+.middle{border-left:1px solid var(--rule)}.tight td,.tight th{padding:6px}
+@page{size:A4;margin:0}
+@media print{section{height:1122px;margin:0;break-after:page;padding-top:35px}section:last-of-type{break-after:auto}.web{display:none}*{print-color-adjust:exact}body{font-size:14.2px;line-height:1.35;background:white}h3{margin-top:19px}.intro{font-size:16.4px}td,th{padding:6px}.small{font-size:13px}.box{padding:15px}.note{margin-top:14px;padding:11px 15px}}
+@media screen and (max-width:720px){section{padding:18px 15px 80px;min-height:0;margin:8px auto}footer{left:15px;right:15px}.grid{grid-template-columns:1fr}h1,h2{font-size:29px}header,footer{font-size:10px;letter-spacing:1px}.flex{flex-wrap:wrap}.wrap{overflow-x:auto}table{font-size:13px}.stat{font-size:32px}.intro{font-size:16px}}
+</style>
+{% macro page(n,title) %}<section><header><b>Tiltrum &nbsp; / &nbsp; 0.6.0</b><span>{{title}} &nbsp; · &nbsp; 0{{n}}</span></header><main>{% endmacro %}
+{% macro end(n) %}</main><footer><span>Two-wheel robotics &nbsp; / &nbsp; Simulation study</span><span>Paired tests &nbsp; 0{{n}} / 04</span></footer></section>{% endmacro %}
+{% macro rates(arr) %}{% for s in arr %}<td>{{s.a_pass_pct|pct}}</td><td><b>{{s.b_pass_pct|pct}}</b></td>{% endfor %}{% endmacro %}
+{% macro pair(name,arr) %}<tr><td>{{name}}</td>{{rates(arr)}}</tr>{% endmacro %}
+{% macro nums(name,arr,field) %}<tr><td>{{name}}</td>{% for s in arr %}<td>{{s['a_'+field]|num}}</td><td>{{s['b_'+field]|num}}</td>{% endfor %}</tr>{% endmacro %}
+{% macro th(name) %}<tr><th>{{name}}</th><th>Reduced 0.5</th><th>0.6</th><th>Gazebo 0.5</th><th>0.6</th></tr>{% endmacro %}
+{{page(1,'Trial overview')}}
+<h1>Driving under load on two wheels</h1>
+<p class="intro">We compared two controller versions on the same previously unseen robots. Each trial used the same chassis, calibration, payload, initial state and requested motion for both versions.</p>
+<div class="grid">{% for s in main('All') %}<div class="box">
+<div class="label">{{engines[loop.index0]}}</div><div class="stat">{{s.a_pass_pct|pct}} → {{s.b_pass_pct|pct}}</div>
+<div class="base" style="width:{{s.a_pass_pct}}%"></div><div class="new" style="width:{{s.b_pass_pct}}%"></div>
+<p><b>{{s.delta_pp|pp}} percentage points</b></p>
+<div class="small">95% interval &nbsp; {{s.low_pp|pp}} to {{s.high_pp|pp}} points</div>
+<p class="small">{{s.a_passes|num}} → {{s.b_passes|num}} passes in {{s.starts|num}} starts per version</p></div>{% endfor %}</div>
+<h3>What changed in the three target areas?</h3>
+<div class="wrap"><table>{{th('Full passes')}}{{pair('Controlled braking',main('Brake'))}}{{pair('Unannounced square sill',main('Threshold'))}}{{pair('Sliding cargo, all routes',main('Sliding'))}}{{nums('Early stops, all routes',main('All'),'stops')}}{{nums('Designs passing all 60',main('All'),'perfect')}}</table></div>
+<p class="small">A full pass required reaching the motion target, keeping tracking errors within tolerance and settling without an early stop. The sliding-load row overlaps the other tasks. No map entered these scores. Gazebo had five more early stops overall despite more passes.</p>
+<h3>From calibration to a successful trip</h3>
+<div class="wrap"><table><tr><th>Measure</th><th>Reduced model</th><th>Gazebo</th></tr>
+<tr><td>Qualified designs / total</td>{% for s in summary %}<td>{{s.qualified}} / {{s.draws}}</td>{% endfor %}</tr>
+<tr><td>Starts unavailable after calibration</td>{% for s in summary %}<td>{{(s.assigned-s.starts)|num}}</td>{% endfor %}</tr>
+<tr><td>Passes per assigned start</td>{% for s in summary %}<td>{{s.old_per_assigned|pct}} → {{s.new_per_assigned|pct}}</td>{% endfor %}</tr>
+<tr><td>New passes / former passes lost</td>{% for s in main('All') %}<td>{{s.gained}} / {{s.lost}}</td>{% endfor %}</tr></table></div>
+<p>Each qualified robot reused one four-byte profile for 12 tasks and five loads. The assigned-start rate counts unavailable starts as failures.</p>
+<div class="note"><b>How far the evidence goes</b> &nbsp; The intervals resample whole robot designs 10,000 times. Only {{summary[1].qualified}} Gazebo designs qualified. The two engines use independent designs, and the intervals exclude simulator error. No hardware was tested.</div>
+{{end(1)}}
+{{page(2,'Braking and load response')}}
+<h2>Stopping accurately while balancing</h2>
+<p class="intro">The brake now uses calibrated length to set the first deceleration limit, then tapers the request as speed drops. A lower bound on deceleration keeps the reference from creeping toward zero.</p>
+<div class="grid">{% for r in main('Brake') %}<div class="box"><div class="label">{{engines[loop.index0]}} &nbsp; · &nbsp; median settling</div><div class="stat">{{r.a_brake_time|sec}} → {{r.b_brake_time|sec}} s</div><div class="small">{{r.both_dwell|num}} matched starts with a sustained stop in both versions</div></div>{% endfor %}</div>
+<h3>What happened after the brake command?</h3>
+<div class="wrap"><table>{{th('Matched trials')}}
+{% for name,k in [('Median trigger speed','at_brake'),('Median forward overrun','brake_m'),('95th percentile overrun','brake_m_p95'),('Median endpoint error','end_xy'),('Median path RMS error','path_rmse')] %}<tr><td>{{name}}</td>{% for r in main('Brake') %}{% for pre in ['a_','b_'] %}<td>{{r[pre+k]|cm}} {{'cm/s' if k=='at_brake' else 'cm'}}</td>{% endfor %}{% endfor %}</tr>{% endfor %}
+{{nums('Early stops, all brake trials',main('Brake'),'stops')}}</table></div>
+<p class="small">The requested approach speed was 0.40 m/s. Overrun is the furthest forward excursion from the brake point. Time to settle starts at the command and ends at the start of 250 ms below 0.06 m/s. Continuous metrics use trials completed by both versions. Early stops remain in the pass rates.</p>
+<h3>Moving cargo and the new tilt correction</h3>
+<p>A change in wheel speed and pitch rate provides an estimate of the remaining lean after slow trim. The controller filters and limits the correction. The load moved over 0.48 s.</p>
+<div class="wrap"><table>{{th('Full passes')}}
+{{pair('Fixed offset',main('Offset'))}}{{pair('Sliding load',main('Sliding'))}}
+<tr><td>Median path RMS, sliding</td>{% for r in main('Sliding') %}<td>{{r.a_path_rmse|cm}} cm</td><td>{{r.b_path_rmse|cm}} cm</td>{% endfor %}</tr></table></div>
+<div class="note"><b>Isolating the extra tilt correction</b> &nbsp; In a separate check of version 0.6, switching the term back on changed sliding-load passes from {{abl[0].a_pass_pct|pct}} to {{abl[0].b_pass_pct|pct}} in the reduced model and from {{abl[1].a_pass_pct|pct}} to {{abl[1].b_pass_pct|pct}} in Gazebo.</div>
+<p class="small"><b class="red">High-load regression.</b> On reduced design 138, all 12 high-mounted starts stopped early. Removing the extra tilt term eliminated these stops, but none met the motion targets in either version.</p>
+{{end(2)}}
+{{page(3,'Square edges')}}
+<h2>How much does advance warning help?</h2>
+<p class="intro">The controller responds to wheel slowdown and rising pitch rate. Passes at unexpected edges rose in the reduced model but fell by two in Gazebo. A separate mode uses a map cue.</p>
+<h3>Unannounced step, same test for both versions</h3>
+<div class="wrap"><table>{{th('Outcome')}}{{nums('Crossing criterion reached',main('Threshold'),'crossed')}}{{nums('Crossed and finished',main('Threshold'),'complete_crossed')}}{{nums('Full passes',main('Threshold'),'passes')}}{{nums('Stopped early',main('Threshold'),'stops')}}</table></div>
+<p class="small">The 15 cm sill was 9% of wheel radius high, roughly 3–10 mm. Crossing required axle lift and travel beyond 84 cm. In 48 of 52 Gazebo stops with no cue, at least one wheel reached full command.</p>
+<h3>When the front edge is on a route map</h3>
+<p>We gave version 0.6 an encoder waypoint with up to 4 cm of map error plus odometry error, then compared it with the same controller without a cue. Each test used {{hint('same')[0].starts|num}} starts per arm in the reduced model and {{hint('same')[1].starts|num}} in Gazebo.</p>
+<div class="wrap"><table><tr><th>Engine and location</th><th>No cue</th><th>Map cue</th><th>Change</th><th>Stops</th></tr>
+{% for mode,title in [('same','fixed'),('varied','varied')] %}{% for s in hint(mode) %}
+<tr><td>{{['Reduced','Gazebo'][loop.index0]}} · {{title}}</td><td>{{s.a_pass_pct|pct}}</td><td><b>{{s.b_pass_pct|pct}}</b></td><td>{{s.delta_pp|pp}} pp</td><td>{{s.a_stops}} → {{s.b_stops}}</td></tr>
+{% endfor %}{% endfor %}</table></div>
+<p class="small">Sill position was fixed at 52 cm or varied from 46 to 63.5 cm. Changes are in percentage points.</p>
+<h3>Where stops occurred</h3>
+<div class="grid">{% for s in main('All') %}{% set edge=main('Threshold')[loop.index0] %}<div class="case">
+<div class="label">{{engines[loop.index0]}}</div>
+<p><strong>{{s.a_stops-edge.a_stops}} → {{s.b_stops-edge.b_stops}}</strong> other early stops</p>
+<p class="small">Stops outside the sill test. Across all tasks, physical limits were exceeded {{s.a_physical}} → {{s.b_physical}} times.</p>
+</div>{% endfor %}</div>
+<div class="note"><b>Use the cue only on a verified course.</b> It can briefly increase speed and cannot detect an edge or verify traversability. Gazebo models rigid contact and roll with spherical tires. The reduced model follows a wheel-center profile with no collision impulse.</div>
+{{end(3)}}
+{{page(4,'All maneuvers and resources')}}
+<h2>All 12 maneuvers on matched robots</h2>
+<div class="flex"><p class="small">Full passes as a share of starts. Changes are in percentage points.</p><label class="web">Load &nbsp; <select aria-label="Payload"><option value="All">All payloads</option><option value="Empty">Empty</option><option value="Low">Low center</option><option value="High">High center</option><option value="Offset">Offset</option><option value="Sliding">Sliding</option></select></label></div>
+<div class="wrap"><table class="tight"><thead><tr><th>Maneuver</th><th>Reduced 0.5</th><th>0.6</th><th>Δ</th><th class="middle">Gazebo 0.5</th><th>0.6</th><th>Δ</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="small" id="n"></p>
+<h3>Additional stress tests</h3>
+<div class="wrap"><table class="tight">{{th('All loads')}}{% for key in ['Reversal','Lost command','Push in bend'] %}{{pair(key,stress(key))}}{% endfor %}</table></div>
+<p class="small">These tests use all five loads and are separate from the 12-task rates. A command gap expires after 150 ms. Forward overrun after command loss had a 95th percentile of {{stress('Lost command')[1].a_brake_m_p95|cm}} → {{stress('Lost command')[1].b_brake_m_p95|cm}} cm in Gazebo among matched completions.</p>
+<h3>Uno R3 resource check</h3>
+<div class="grid"><div class="box"><div class="label">Application link test</div><p><b>24,008 B flash &nbsp; · &nbsp; 296 B static RAM</b></p><p class="small">Includes the core, payload check, optional cue and placeholder I/O. The controller object uses 221 B.</p></div>
+<div class="box"><div class="label">16 MHz AVR emulation</div><p><b>1.856 ms maximum &nbsp; · &nbsp; 5 ms budget</b></p><p class="small">15,600 cycles across seven replays. Exact output agreement. Observed stack reached 344 B.</p></div></div>
+<p class="small">Commission separately. Measure hardware I/O, interrupts, application memory and deadline behavior on the actual board. Use a catch fixture and independent power cutoff before testing any driven wheels.</p>
+{{end(4)}}
+<script>
+const data={{matrix}},select=document.querySelector('select');
+const tasks=['Forward','Reverse','Brake','Pivot90','Pivot180','Bend','Circle','Eight','Uphill','Downhill','Bump','Threshold'];
+const titles=['Forward','Reverse','Brake','Pivot +90°','Pivot −180°','Moving turn','Circle','Figure eight','Uphill','Downhill','Rounded bump','Square sill'];
+function render(){
+let sizes=[0,0];
+document.querySelector('#rows').innerHTML=tasks.map((t,i)=>{
+return '<tr><td>'+titles[i]+'</td>'+data.map((d,j)=>{
+const rows=d.filter(r=>r.task===t&&(select.value==='All'||r.load===select.value)),sum=k=>rows.reduce((s,r)=>s+r[k],0);
+const n=sizes[j]=sum("n"),a=sum("old"),b=sum("new"),delta=100*(b-a)/n;
+return '<td class="'+(j?'middle':'')+'" title="'+a+' / '+n+'">'+(100*a/n).toFixed(1)+'%</td><td title="'+b+' / '+n+'"><b>'+(100*b/n).toFixed(1)+'%</b></td><td class="'+(delta>=0?'green':'red')+'">'+(delta>0?'+':'')+delta.toFixed(1)+'</td>';
+}).join('')+'</tr>';
+}).join('');
+document.querySelector('#n').textContent=select.selectedOptions[0].text+' · Each row has '+sizes[0].toLocaleString('en-US')+' reduced and '+sizes[1]+' Gazebo starts per version.';
+}
+select.addEventListener('change',render);render();
+</script></html>

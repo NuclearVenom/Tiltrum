@@ -1,0 +1,24 @@
+{
+  "name": "native",
+  "files": 14,
+  "samples": 28000,
+  "objectBytes": 126,
+  "stackObserved": 88,
+  "setupStackObserved": 356,
+  "medianUs": 647.75,
+  "p99Us": 818.0625,
+  "maxUs": 832.125,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 0,
+    "2500": 0,
+    "3000": 0,
+    "3500": 0,
+    "4000": 0
+  }
+}

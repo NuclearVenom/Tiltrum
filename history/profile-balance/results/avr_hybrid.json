@@ -1,0 +1,22 @@
+{
+  "name": "hybrid",
+  "files": 14,
+  "samples": 28000,
+  "objectBytes": 266,
+  "stackObserved": 163,
+  "setupStackObserved": 351,
+  "medianUs": 2710.625,
+  "p99Us": 3245.5,
+  "maxUs": 3337.5,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 3624,
+    "2500": 28000,
+    "3000": 28000
+  }
+}

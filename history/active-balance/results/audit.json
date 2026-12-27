@@ -1,0 +1,1632 @@
+{
+  "groups": {
+    "new": {
+      "n": 1024,
+      "fit": {
+        "passive": {
+          "candidates": 936,
+          "reasons": {
+            "fitted": 936,
+            "unsettled": 64,
+            "drift": 17,
+            "no_excitation": 7
+          },
+          "drive": 0,
+          "turn": 0,
+          "passed": 1021
+        },
+        "settle": {
+          "candidates": 964,
+          "reasons": {
+            "fitted": 964,
+            "unsettled": 36,
+            "drift": 17,
+            "no_excitation": 7
+          },
+          "drive": 0,
+          "turn": 0,
+          "passed": 1021
+        },
+        "active": {
+          "candidates": 969,
+          "reasons": {
+            "fitted": 969,
+            "unsettled": 37,
+            "no_excitation": 5,
+            "drift": 13
+          },
+          "drive": 672,
+          "turn": 417,
+          "passed": 1021
+        }
+      },
+      "modes": {
+        "lite": {
+          "group": "new",
+          "mode": "lite",
+          "designs": 1024,
+          "candidates": 969,
+          "front": 963,
+          "back": 961,
+          "approved": 959,
+          "restarts": 959,
+          "passes": 6317,
+          "trials": 6713,
+          "conditional_pct": 94.101,
+          "all_scheduled": 7168,
+          "overall_pct": 88.128,
+          "all_seven": 655,
+          "stops": 297,
+          "screened_passes": 65,
+          "screened_fails": 5,
+          "screened_stops": 1,
+          "screened_restart_passes": 8,
+          "yaw_within_10": 6512,
+          "scenarios": [
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "Empty",
+              "approved": 959,
+              "passes": 956,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 932,
+              "cold": 1015
+            },
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "Low load",
+              "approved": 959,
+              "passes": 955,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 934,
+              "cold": 1018
+            },
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "High load",
+              "approved": 959,
+              "passes": 939,
+              "stops": 7,
+              "designs": 1024,
+              "prior": 927,
+              "cold": 1013
+            },
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "Off-center",
+              "approved": 959,
+              "passes": 903,
+              "stops": 47,
+              "designs": 1024,
+              "prior": 875,
+              "cold": 957
+            },
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "Sliding",
+              "approved": 959,
+              "passes": 914,
+              "stops": 28,
+              "designs": 1024,
+              "prior": 887,
+              "cold": 967
+            },
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "Push",
+              "approved": 959,
+              "passes": 948,
+              "stops": 1,
+              "designs": 1024,
+              "prior": 929,
+              "cold": 1014
+            },
+            {
+              "group": "new",
+              "mode": "lite",
+              "scenario": "Combined",
+              "approved": 959,
+              "passes": 702,
+              "stops": 212,
+              "designs": 1024,
+              "prior": 689,
+              "cold": 775
+            }
+          ],
+          "late": [
+            6305,
+            6317,
+            6713
+          ],
+          "fine": [
+            397,
+            398,
+            427
+          ]
+        },
+        "float": {
+          "group": "new",
+          "mode": "float",
+          "designs": 1024,
+          "candidates": 969,
+          "front": 968,
+          "back": 964,
+          "approved": 963,
+          "restarts": 963,
+          "passes": 6357,
+          "trials": 6741,
+          "conditional_pct": 94.304,
+          "all_scheduled": 7168,
+          "overall_pct": 88.686,
+          "all_seven": 665,
+          "stops": 293,
+          "screened_passes": 40,
+          "screened_fails": 2,
+          "screened_stops": 1,
+          "screened_restart_passes": 6,
+          "yaw_within_10": 6562,
+          "scenarios": [
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "Empty",
+              "approved": 963,
+              "passes": 960,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 932,
+              "cold": 1015
+            },
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "Low load",
+              "approved": 963,
+              "passes": 960,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 934,
+              "cold": 1018
+            },
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "High load",
+              "approved": 963,
+              "passes": 953,
+              "stops": 8,
+              "designs": 1024,
+              "prior": 927,
+              "cold": 1013
+            },
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "Off-center",
+              "approved": 963,
+              "passes": 904,
+              "stops": 48,
+              "designs": 1024,
+              "prior": 875,
+              "cold": 957
+            },
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "Sliding",
+              "approved": 963,
+              "passes": 916,
+              "stops": 30,
+              "designs": 1024,
+              "prior": 887,
+              "cold": 967
+            },
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "Push",
+              "approved": 963,
+              "passes": 954,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 929,
+              "cold": 1014
+            },
+            {
+              "group": "new",
+              "mode": "float",
+              "scenario": "Combined",
+              "approved": 963,
+              "passes": 710,
+              "stops": 205,
+              "designs": 1024,
+              "prior": 689,
+              "cold": 775
+            }
+          ]
+        },
+        "hybrid": {
+          "group": "new",
+          "mode": "hybrid",
+          "designs": 1024,
+          "candidates": 969,
+          "front": 963,
+          "back": 960,
+          "approved": 959,
+          "restarts": 959,
+          "passes": 6324,
+          "trials": 6713,
+          "conditional_pct": 94.205,
+          "all_scheduled": 7168,
+          "overall_pct": 88.225,
+          "all_seven": 662,
+          "stops": 294,
+          "screened_passes": 65,
+          "screened_fails": 5,
+          "screened_stops": 2,
+          "screened_restart_passes": 8,
+          "yaw_within_10": 6515,
+          "scenarios": [
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "Empty",
+              "approved": 959,
+              "passes": 957,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 932,
+              "cold": 1015
+            },
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "Low load",
+              "approved": 959,
+              "passes": 955,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 934,
+              "cold": 1018
+            },
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "High load",
+              "approved": 959,
+              "passes": 941,
+              "stops": 7,
+              "designs": 1024,
+              "prior": 927,
+              "cold": 1013
+            },
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "Off-center",
+              "approved": 959,
+              "passes": 903,
+              "stops": 47,
+              "designs": 1024,
+              "prior": 875,
+              "cold": 957
+            },
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "Sliding",
+              "approved": 959,
+              "passes": 910,
+              "stops": 28,
+              "designs": 1024,
+              "prior": 887,
+              "cold": 967
+            },
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "Push",
+              "approved": 959,
+              "passes": 952,
+              "stops": 1,
+              "designs": 1024,
+              "prior": 929,
+              "cold": 1014
+            },
+            {
+              "group": "new",
+              "mode": "hybrid",
+              "scenario": "Combined",
+              "approved": 959,
+              "passes": 706,
+              "stops": 209,
+              "designs": 1024,
+              "prior": 689,
+              "cold": 775
+            }
+          ]
+        },
+        "fixed": {
+          "group": "new",
+          "mode": "fixed",
+          "designs": 1024,
+          "candidates": 969,
+          "front": 960,
+          "back": 959,
+          "approved": 955,
+          "restarts": 955,
+          "passes": 6193,
+          "trials": 6685,
+          "conditional_pct": 92.64,
+          "all_scheduled": 7168,
+          "overall_pct": 86.398,
+          "all_seven": 603,
+          "stops": 426,
+          "screened_passes": 91,
+          "screened_fails": 7,
+          "screened_stops": 1,
+          "screened_restart_passes": 12,
+          "yaw_within_10": 6466,
+          "scenarios": [
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "Empty",
+              "approved": 955,
+              "passes": 953,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 932,
+              "cold": 1015
+            },
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "Low load",
+              "approved": 955,
+              "passes": 950,
+              "stops": 5,
+              "designs": 1024,
+              "prior": 934,
+              "cold": 1018
+            },
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "High load",
+              "approved": 955,
+              "passes": 892,
+              "stops": 29,
+              "designs": 1024,
+              "prior": 927,
+              "cold": 1013
+            },
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "Off-center",
+              "approved": 955,
+              "passes": 903,
+              "stops": 50,
+              "designs": 1024,
+              "prior": 875,
+              "cold": 957
+            },
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "Sliding",
+              "approved": 955,
+              "passes": 906,
+              "stops": 42,
+              "designs": 1024,
+              "prior": 887,
+              "cold": 967
+            },
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "Push",
+              "approved": 955,
+              "passes": 943,
+              "stops": 4,
+              "designs": 1024,
+              "prior": 929,
+              "cold": 1014
+            },
+            {
+              "group": "new",
+              "mode": "fixed",
+              "scenario": "Combined",
+              "approved": 955,
+              "passes": 646,
+              "stops": 294,
+              "designs": 1024,
+              "prior": 689,
+              "cold": 775
+            }
+          ]
+        }
+      },
+      "prior": 6173,
+      "cold": 6759,
+      "rollouts": 62769,
+      "counts": {
+        "passive": 1024,
+        "settle": 1024,
+        "active": 1024,
+        "prior": 6552,
+        "cold": 7168,
+        "lite_front": 969,
+        "lite_back": 969,
+        "lite_deploy": 6783,
+        "lite_restart": 969,
+        "lite_late": 6783,
+        "lite_fine": 434,
+        "float_front": 969,
+        "float_back": 969,
+        "float_deploy": 6783,
+        "float_restart": 969,
+        "hybrid_front": 969,
+        "hybrid_back": 969,
+        "hybrid_deploy": 6783,
+        "hybrid_restart": 969,
+        "fixed_front": 969,
+        "fixed_back": 969,
+        "fixed_deploy": 6783,
+        "fixed_restart": 969
+      },
+      "added": 12,
+      "lost": 7,
+      "steady": 33,
+      "unsteady": 5
+    },
+    "fast": {
+      "n": 1024,
+      "fit": {
+        "passive": {
+          "candidates": 903,
+          "reasons": {
+            "fitted": 903,
+            "unsettled": 101,
+            "drift": 14,
+            "no_excitation": 6
+          },
+          "drive": 0,
+          "turn": 0,
+          "passed": 1021
+        },
+        "settle": {
+          "candidates": 953,
+          "reasons": {
+            "fitted": 953,
+            "unsettled": 46,
+            "drift": 19,
+            "no_excitation": 6
+          },
+          "drive": 0,
+          "turn": 0,
+          "passed": 1022
+        },
+        "active": {
+          "candidates": 959,
+          "reasons": {
+            "fitted": 959,
+            "unsettled": 47,
+            "drift": 14,
+            "no_excitation": 4
+          },
+          "drive": 656,
+          "turn": 415,
+          "passed": 1022
+        }
+      },
+      "modes": {
+        "lite": {
+          "group": "fast",
+          "mode": "lite",
+          "designs": 1024,
+          "candidates": 959,
+          "front": 952,
+          "back": 952,
+          "approved": 948,
+          "restarts": 947,
+          "passes": 6242,
+          "trials": 6636,
+          "conditional_pct": 94.063,
+          "all_scheduled": 7168,
+          "overall_pct": 87.081,
+          "all_seven": 631,
+          "stops": 314,
+          "screened_passes": 66,
+          "screened_fails": 11,
+          "screened_stops": 2,
+          "screened_restart_passes": 11,
+          "yaw_within_10": 6462,
+          "scenarios": [
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "Empty",
+              "approved": 948,
+              "passes": 944,
+              "stops": 1,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1021
+            },
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "Low load",
+              "approved": 948,
+              "passes": 946,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1019
+            },
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "High load",
+              "approved": 948,
+              "passes": 937,
+              "stops": 3,
+              "designs": 1024,
+              "prior": 899,
+              "cold": 1018
+            },
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "Off-center",
+              "approved": 948,
+              "passes": 894,
+              "stops": 45,
+              "designs": 1024,
+              "prior": 847,
+              "cold": 955
+            },
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "Sliding",
+              "approved": 948,
+              "passes": 909,
+              "stops": 22,
+              "designs": 1024,
+              "prior": 866,
+              "cold": 986
+            },
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "Push",
+              "approved": 948,
+              "passes": 943,
+              "stops": 1,
+              "designs": 1024,
+              "prior": 902,
+              "cold": 1010
+            },
+            {
+              "group": "fast",
+              "mode": "lite",
+              "scenario": "Combined",
+              "approved": 948,
+              "passes": 669,
+              "stops": 240,
+              "designs": 1024,
+              "prior": 643,
+              "cold": 745
+            }
+          ],
+          "late": [
+            6240,
+            6242,
+            6636
+          ]
+        },
+        "float": {
+          "group": "fast",
+          "mode": "float",
+          "designs": 1024,
+          "candidates": 959,
+          "front": 955,
+          "back": 950,
+          "approved": 947,
+          "restarts": 946,
+          "passes": 6256,
+          "trials": 6629,
+          "conditional_pct": 94.373,
+          "all_scheduled": 7168,
+          "overall_pct": 87.277,
+          "all_seven": 656,
+          "stops": 286,
+          "screened_passes": 77,
+          "screened_fails": 7,
+          "screened_stops": 2,
+          "screened_restart_passes": 12,
+          "yaw_within_10": 6463,
+          "scenarios": [
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "Empty",
+              "approved": 947,
+              "passes": 945,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1021
+            },
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "Low load",
+              "approved": 947,
+              "passes": 943,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1019
+            },
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "High load",
+              "approved": 947,
+              "passes": 943,
+              "stops": 3,
+              "designs": 1024,
+              "prior": 899,
+              "cold": 1018
+            },
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "Off-center",
+              "approved": 947,
+              "passes": 888,
+              "stops": 46,
+              "designs": 1024,
+              "prior": 847,
+              "cold": 955
+            },
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "Sliding",
+              "approved": 947,
+              "passes": 911,
+              "stops": 21,
+              "designs": 1024,
+              "prior": 866,
+              "cold": 986
+            },
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "Push",
+              "approved": 947,
+              "passes": 943,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 902,
+              "cold": 1010
+            },
+            {
+              "group": "fast",
+              "mode": "float",
+              "scenario": "Combined",
+              "approved": 947,
+              "passes": 683,
+              "stops": 214,
+              "designs": 1024,
+              "prior": 643,
+              "cold": 745
+            }
+          ]
+        },
+        "hybrid": {
+          "group": "fast",
+          "mode": "hybrid",
+          "designs": 1024,
+          "candidates": 959,
+          "front": 951,
+          "back": 952,
+          "approved": 947,
+          "restarts": 947,
+          "passes": 6245,
+          "trials": 6629,
+          "conditional_pct": 94.207,
+          "all_scheduled": 7168,
+          "overall_pct": 87.123,
+          "all_seven": 644,
+          "stops": 309,
+          "screened_passes": 78,
+          "screened_fails": 6,
+          "screened_stops": 1,
+          "screened_restart_passes": 11,
+          "yaw_within_10": 6455,
+          "scenarios": [
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "Empty",
+              "approved": 947,
+              "passes": 946,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1021
+            },
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "Low load",
+              "approved": 947,
+              "passes": 945,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1019
+            },
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "High load",
+              "approved": 947,
+              "passes": 934,
+              "stops": 3,
+              "designs": 1024,
+              "prior": 899,
+              "cold": 1018
+            },
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "Off-center",
+              "approved": 947,
+              "passes": 895,
+              "stops": 45,
+              "designs": 1024,
+              "prior": 847,
+              "cold": 955
+            },
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "Sliding",
+              "approved": 947,
+              "passes": 908,
+              "stops": 24,
+              "designs": 1024,
+              "prior": 866,
+              "cold": 986
+            },
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "Push",
+              "approved": 947,
+              "passes": 943,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 902,
+              "cold": 1010
+            },
+            {
+              "group": "fast",
+              "mode": "hybrid",
+              "scenario": "Combined",
+              "approved": 947,
+              "passes": 674,
+              "stops": 235,
+              "designs": 1024,
+              "prior": 643,
+              "cold": 745
+            }
+          ]
+        },
+        "fixed": {
+          "group": "fast",
+          "mode": "fixed",
+          "designs": 1024,
+          "candidates": 959,
+          "front": 948,
+          "back": 947,
+          "approved": 945,
+          "restarts": 945,
+          "passes": 6149,
+          "trials": 6615,
+          "conditional_pct": 92.955,
+          "all_scheduled": 7168,
+          "overall_pct": 85.784,
+          "all_seven": 594,
+          "stops": 426,
+          "screened_passes": 84,
+          "screened_fails": 14,
+          "screened_stops": 3,
+          "screened_restart_passes": 12,
+          "yaw_within_10": 6433,
+          "scenarios": [
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "Empty",
+              "approved": 945,
+              "passes": 943,
+              "stops": 0,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1021
+            },
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "Low load",
+              "approved": 945,
+              "passes": 943,
+              "stops": 2,
+              "designs": 1024,
+              "prior": 898,
+              "cold": 1019
+            },
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "High load",
+              "approved": 945,
+              "passes": 905,
+              "stops": 20,
+              "designs": 1024,
+              "prior": 899,
+              "cold": 1018
+            },
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "Off-center",
+              "approved": 945,
+              "passes": 898,
+              "stops": 46,
+              "designs": 1024,
+              "prior": 847,
+              "cold": 955
+            },
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "Sliding",
+              "approved": 945,
+              "passes": 900,
+              "stops": 38,
+              "designs": 1024,
+              "prior": 866,
+              "cold": 986
+            },
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "Push",
+              "approved": 945,
+              "passes": 939,
+              "stops": 3,
+              "designs": 1024,
+              "prior": 902,
+              "cold": 1010
+            },
+            {
+              "group": "fast",
+              "mode": "fixed",
+              "scenario": "Combined",
+              "approved": 945,
+              "passes": 621,
+              "stops": 317,
+              "designs": 1024,
+              "prior": 643,
+              "cold": 745
+            }
+          ]
+        }
+      },
+      "prior": 5953,
+      "cold": 6754,
+      "rollouts": 48145,
+      "counts": {
+        "passive": 1024,
+        "settle": 1024,
+        "active": 1024,
+        "lite_front": 959,
+        "lite_back": 959,
+        "lite_deploy": 6713,
+        "lite_restart": 959,
+        "lite_late": 6713,
+        "float_front": 959,
+        "float_back": 959,
+        "float_deploy": 6713,
+        "float_restart": 959,
+        "hybrid_front": 959,
+        "hybrid_back": 959,
+        "hybrid_deploy": 6713,
+        "hybrid_restart": 959,
+        "fixed_front": 959,
+        "fixed_back": 959,
+        "fixed_deploy": 6713,
+        "fixed_restart": 959
+      },
+      "added": 15,
+      "lost": 9,
+      "steady": 56,
+      "unsteady": 6
+    },
+    "gazebo": {
+      "n": 48,
+      "fit": {
+        "passive": {
+          "candidates": 43,
+          "reasons": {
+            "fitted": 43,
+            "stop": 1,
+            "unsettled": 3,
+            "no_excitation": 1
+          },
+          "drive": 0,
+          "turn": 0,
+          "passed": 46
+        },
+        "settle": {
+          "candidates": 43,
+          "reasons": {
+            "fitted": 43,
+            "stop": 1,
+            "unsettled": 2,
+            "no_excitation": 1,
+            "drift": 1
+          },
+          "drive": 0,
+          "turn": 0,
+          "passed": 46
+        },
+        "active": {
+          "candidates": 44,
+          "reasons": {
+            "fitted": 44,
+            "stop": 1,
+            "unsettled": 2,
+            "drift": 1
+          },
+          "drive": 32,
+          "turn": 18,
+          "passed": 46
+        }
+      },
+      "modes": {
+        "lite": {
+          "group": "gazebo",
+          "mode": "lite",
+          "designs": 48,
+          "candidates": 44,
+          "front": 43,
+          "back": 43,
+          "approved": 43,
+          "restarts": 42,
+          "passes": 282,
+          "trials": 301,
+          "conditional_pct": 93.688,
+          "all_scheduled": 336,
+          "overall_pct": 83.929,
+          "all_seven": 29,
+          "stops": 16,
+          "screened_passes": 7,
+          "screened_fails": 0,
+          "screened_stops": 0,
+          "screened_restart_passes": 0,
+          "yaw_within_10": 296,
+          "scenarios": [
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "Empty",
+              "approved": 43,
+              "passes": 43,
+              "stops": 0,
+              "designs": 48,
+              "prior": 42,
+              "cold": 47
+            },
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "Low load",
+              "approved": 43,
+              "passes": 42,
+              "stops": 1,
+              "designs": 48,
+              "prior": 43,
+              "cold": 45
+            },
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "High load",
+              "approved": 43,
+              "passes": 41,
+              "stops": 2,
+              "designs": 48,
+              "prior": 43,
+              "cold": 48
+            },
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "Off-center",
+              "approved": 43,
+              "passes": 41,
+              "stops": 2,
+              "designs": 48,
+              "prior": 39,
+              "cold": 44
+            },
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "Sliding",
+              "approved": 43,
+              "passes": 38,
+              "stops": 5,
+              "designs": 48,
+              "prior": 40,
+              "cold": 41
+            },
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "Push",
+              "approved": 43,
+              "passes": 42,
+              "stops": 1,
+              "designs": 48,
+              "prior": 40,
+              "cold": 46
+            },
+            {
+              "group": "gazebo",
+              "mode": "lite",
+              "scenario": "Combined",
+              "approved": 43,
+              "passes": 35,
+              "stops": 5,
+              "designs": 48,
+              "prior": 34,
+              "cold": 36
+            }
+          ]
+        },
+        "float": {
+          "group": "gazebo",
+          "mode": "float",
+          "designs": 48,
+          "candidates": 44,
+          "front": 44,
+          "back": 44,
+          "approved": 44,
+          "restarts": 44,
+          "passes": 291,
+          "trials": 308,
+          "conditional_pct": 94.481,
+          "all_scheduled": 336,
+          "overall_pct": 86.607,
+          "all_seven": 31,
+          "stops": 14,
+          "screened_passes": 0,
+          "screened_fails": 0,
+          "screened_stops": 0,
+          "screened_restart_passes": 0,
+          "yaw_within_10": 301,
+          "scenarios": [
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "Empty",
+              "approved": 44,
+              "passes": 44,
+              "stops": 0,
+              "designs": 48,
+              "prior": 42,
+              "cold": 47
+            },
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "Low load",
+              "approved": 44,
+              "passes": 44,
+              "stops": 0,
+              "designs": 48,
+              "prior": 43,
+              "cold": 45
+            },
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "High load",
+              "approved": 44,
+              "passes": 44,
+              "stops": 0,
+              "designs": 48,
+              "prior": 43,
+              "cold": 48
+            },
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "Off-center",
+              "approved": 44,
+              "passes": 41,
+              "stops": 3,
+              "designs": 48,
+              "prior": 39,
+              "cold": 44
+            },
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "Sliding",
+              "approved": 44,
+              "passes": 41,
+              "stops": 3,
+              "designs": 48,
+              "prior": 40,
+              "cold": 41
+            },
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "Push",
+              "approved": 44,
+              "passes": 42,
+              "stops": 2,
+              "designs": 48,
+              "prior": 40,
+              "cold": 46
+            },
+            {
+              "group": "gazebo",
+              "mode": "float",
+              "scenario": "Combined",
+              "approved": 44,
+              "passes": 35,
+              "stops": 6,
+              "designs": 48,
+              "prior": 34,
+              "cold": 36
+            }
+          ]
+        }
+      },
+      "prior": 281,
+      "cold": 307,
+      "rollouts": 1024,
+      "counts": {
+        "passive": 48,
+        "settle": 48,
+        "active": 48,
+        "lite_front": 44,
+        "lite_back": 44,
+        "lite_deploy": 308,
+        "lite_restart": 44,
+        "float_front": 44,
+        "float_back": 44,
+        "float_deploy": 308,
+        "float_restart": 44
+      },
+      "added": 2,
+      "lost": 1,
+      "steady": 1,
+      "unsteady": 1
+    }
+  },
+  "pairs": [
+    {
+      "group": "new",
+      "comparison": "lite vs previous (all)",
+      "designs": 1024,
+      "wins": 327,
+      "losses": 183,
+      "point_change": 2.0089,
+      "low95": 0.6278,
+      "high95": 3.4319
+    },
+    {
+      "group": "new",
+      "comparison": "lite vs cold (all)",
+      "designs": 1024,
+      "wins": 69,
+      "losses": 511,
+      "point_change": -6.1663,
+      "low95": -7.6451,
+      "high95": -4.7151
+    },
+    {
+      "group": "new",
+      "comparison": "lite vs cold (approved)",
+      "designs": 959,
+      "wins": 69,
+      "losses": 80,
+      "point_change": -0.1639,
+      "low95": -0.5661,
+      "high95": 0.2234
+    },
+    {
+      "group": "new",
+      "comparison": "late vs lite",
+      "designs": 959,
+      "wins": 33,
+      "losses": 45,
+      "point_change": -0.1788,
+      "low95": -0.4469,
+      "high95": 0.0745
+    },
+    {
+      "group": "new",
+      "comparison": "fine vs lite",
+      "designs": 61,
+      "wins": 1,
+      "losses": 2,
+      "point_change": -0.2342,
+      "low95": -0.9368,
+      "high95": 0.4684
+    },
+    {
+      "group": "new",
+      "comparison": "float vs previous (all)",
+      "designs": 1024,
+      "wins": 300,
+      "losses": 116,
+      "point_change": 2.567,
+      "low95": 1.2416,
+      "high95": 3.9481
+    },
+    {
+      "group": "new",
+      "comparison": "float vs cold (all)",
+      "designs": 1024,
+      "wins": 49,
+      "losses": 451,
+      "point_change": -5.6083,
+      "low95": -7.0455,
+      "high95": -4.2271
+    },
+    {
+      "group": "new",
+      "comparison": "float vs cold (approved)",
+      "designs": 963,
+      "wins": 49,
+      "losses": 50,
+      "point_change": -0.0148,
+      "low95": -0.3115,
+      "high95": 0.2819
+    },
+    {
+      "group": "new",
+      "comparison": "hybrid vs previous (all)",
+      "designs": 1024,
+      "wins": 316,
+      "losses": 165,
+      "point_change": 2.1066,
+      "low95": 0.7394,
+      "high95": 3.5017
+    },
+    {
+      "group": "new",
+      "comparison": "hybrid vs cold (all)",
+      "designs": 1024,
+      "wins": 60,
+      "losses": 495,
+      "point_change": -6.0686,
+      "low95": -7.5474,
+      "high95": -4.6453
+    },
+    {
+      "group": "new",
+      "comparison": "hybrid vs cold (approved)",
+      "designs": 959,
+      "wins": 60,
+      "losses": 64,
+      "point_change": -0.0596,
+      "low95": -0.4022,
+      "high95": 0.2979
+    },
+    {
+      "group": "new",
+      "comparison": "fixed vs previous (all)",
+      "designs": 1024,
+      "wins": 331,
+      "losses": 311,
+      "point_change": 0.279,
+      "low95": -1.2137,
+      "high95": 1.7997
+    },
+    {
+      "group": "new",
+      "comparison": "fixed vs cold (all)",
+      "designs": 1024,
+      "wins": 62,
+      "losses": 628,
+      "point_change": -7.8962,
+      "low95": -9.4033,
+      "high95": -6.4035
+    },
+    {
+      "group": "new",
+      "comparison": "fixed vs cold (approved)",
+      "designs": 955,
+      "wins": 62,
+      "losses": 173,
+      "point_change": -1.6604,
+      "low95": -2.184,
+      "high95": -1.1668
+    },
+    {
+      "group": "new",
+      "comparison": "lite vs float (common)",
+      "designs": 955,
+      "wins": 56,
+      "losses": 66,
+      "point_change": -0.1496,
+      "low95": -0.4787,
+      "high95": 0.1795
+    },
+    {
+      "group": "new",
+      "comparison": "lite vs float (all)",
+      "designs": 1024,
+      "wins": 82,
+      "losses": 122,
+      "point_change": -0.558,
+      "low95": -1.2974,
+      "high95": 0.1256
+    },
+    {
+      "group": "fast",
+      "comparison": "lite vs previous (all)",
+      "designs": 1024,
+      "wins": 432,
+      "losses": 143,
+      "point_change": 4.0318,
+      "low95": 2.4833,
+      "high95": 5.6362
+    },
+    {
+      "group": "fast",
+      "comparison": "lite vs cold (all)",
+      "designs": 1024,
+      "wins": 43,
+      "losses": 555,
+      "point_change": -7.1429,
+      "low95": -8.7333,
+      "high95": -5.6777
+    },
+    {
+      "group": "fast",
+      "comparison": "lite vs cold (approved)",
+      "designs": 948,
+      "wins": 43,
+      "losses": 66,
+      "point_change": -0.3466,
+      "low95": -0.6631,
+      "high95": -0.0301
+    },
+    {
+      "group": "fast",
+      "comparison": "late vs lite",
+      "designs": 948,
+      "wins": 19,
+      "losses": 21,
+      "point_change": -0.0301,
+      "low95": -0.211,
+      "high95": 0.1658
+    },
+    {
+      "group": "fast",
+      "comparison": "float vs previous (all)",
+      "designs": 1024,
+      "wins": 413,
+      "losses": 110,
+      "point_change": 4.2271,
+      "low95": 2.7204,
+      "high95": 5.8179
+    },
+    {
+      "group": "fast",
+      "comparison": "float vs cold (all)",
+      "designs": 1024,
+      "wins": 32,
+      "losses": 530,
+      "point_change": -6.9475,
+      "low95": -8.5383,
+      "high95": -5.4967
+    },
+    {
+      "group": "fast",
+      "comparison": "float vs cold (approved)",
+      "designs": 947,
+      "wins": 32,
+      "losses": 32,
+      "point_change": 0.0,
+      "low95": -0.2564,
+      "high95": 0.2414
+    },
+    {
+      "group": "fast",
+      "comparison": "hybrid vs previous (all)",
+      "designs": 1024,
+      "wins": 443,
+      "losses": 151,
+      "point_change": 4.0737,
+      "low95": 2.4972,
+      "high95": 5.7199
+    },
+    {
+      "group": "fast",
+      "comparison": "hybrid vs cold (all)",
+      "designs": 1024,
+      "wins": 42,
+      "losses": 551,
+      "point_change": -7.101,
+      "low95": -8.6639,
+      "high95": -5.6362
+    },
+    {
+      "group": "fast",
+      "comparison": "hybrid vs cold (approved)",
+      "designs": 947,
+      "wins": 42,
+      "losses": 52,
+      "point_change": -0.1509,
+      "low95": -0.4526,
+      "high95": 0.1509
+    },
+    {
+      "group": "fast",
+      "comparison": "fixed vs previous (all)",
+      "designs": 1024,
+      "wins": 442,
+      "losses": 246,
+      "point_change": 2.7344,
+      "low95": 1.1297,
+      "high95": 4.4085
+    },
+    {
+      "group": "fast",
+      "comparison": "fixed vs cold (all)",
+      "designs": 1024,
+      "wins": 50,
+      "losses": 655,
+      "point_change": -8.4403,
+      "low95": -10.0586,
+      "high95": -6.9475
+    },
+    {
+      "group": "fast",
+      "comparison": "fixed vs cold (approved)",
+      "designs": 945,
+      "wins": 50,
+      "losses": 141,
+      "point_change": -1.3757,
+      "low95": -1.7838,
+      "high95": -0.9675
+    },
+    {
+      "group": "fast",
+      "comparison": "lite vs float (common)",
+      "designs": 942,
+      "wins": 33,
+      "losses": 59,
+      "point_change": -0.3943,
+      "low95": -0.6824,
+      "high95": -0.091
+    },
+    {
+      "group": "fast",
+      "comparison": "lite vs float (all)",
+      "designs": 1024,
+      "wins": 74,
+      "losses": 88,
+      "point_change": -0.1953,
+      "low95": -0.865,
+      "high95": 0.4743
+    },
+    {
+      "group": "gazebo",
+      "comparison": "lite vs previous (all)",
+      "designs": 48,
+      "wins": 23,
+      "losses": 22,
+      "point_change": 0.2976,
+      "low95": -8.631,
+      "high95": 9.5238
+    },
+    {
+      "group": "gazebo",
+      "comparison": "lite vs cold (all)",
+      "designs": 48,
+      "wins": 4,
+      "losses": 29,
+      "point_change": -7.4405,
+      "low95": -14.2857,
+      "high95": -1.7857
+    },
+    {
+      "group": "gazebo",
+      "comparison": "lite vs cold (approved)",
+      "designs": 43,
+      "wins": 4,
+      "losses": 6,
+      "point_change": -0.6645,
+      "low95": -2.3256,
+      "high95": 0.9967
+    },
+    {
+      "group": "gazebo",
+      "comparison": "float vs previous (all)",
+      "designs": 48,
+      "wins": 22,
+      "losses": 12,
+      "point_change": 2.9762,
+      "low95": -5.3571,
+      "high95": 11.9048
+    },
+    {
+      "group": "gazebo",
+      "comparison": "float vs cold (all)",
+      "designs": 48,
+      "wins": 6,
+      "losses": 22,
+      "point_change": -4.7619,
+      "low95": -11.0119,
+      "high95": 0.5952
+    },
+    {
+      "group": "gazebo",
+      "comparison": "float vs cold (approved)",
+      "designs": 44,
+      "wins": 6,
+      "losses": 5,
+      "point_change": 0.3247,
+      "low95": -1.9481,
+      "high95": 2.9221
+    },
+    {
+      "group": "gazebo",
+      "comparison": "lite vs float (common)",
+      "designs": 43,
+      "wins": 3,
+      "losses": 7,
+      "point_change": -1.3289,
+      "low95": -3.3223,
+      "high95": 0.3322
+    },
+    {
+      "group": "gazebo",
+      "comparison": "lite vs float (all)",
+      "designs": 48,
+      "wins": 3,
+      "losses": 12,
+      "point_change": -2.6786,
+      "low95": -6.5476,
+      "high95": 0.0
+    }
+  ]
+}

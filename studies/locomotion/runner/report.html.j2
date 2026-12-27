@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-wheel locomotion · Tiltrum 0.5</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#123146;--teal:#006e68;--mint:#e6f4f1;--red:#b44627;--och:#c68128;--line:#cbd9db;--dim:#465f6c}
+body{margin:0;background:#dfe7e8;font:15px/1.42 'Liberation Sans',Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+section{max-width:816px;min-height:1056px;margin:22px auto;padding:40px 50px 78px;position:relative;background:white}
+header,footer,.spread,.key,.metrics{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-top:4px solid var(--ink);padding-top:12px;margin-bottom:28px}
+header,footer,h4,label,.tag{font:bold 11px/1.28 'Liberation Sans',Arial,sans-serif;letter-spacing:1.45px;text-transform:uppercase}
+header b,h4,.teal{color:var(--teal)}footer{position:absolute;bottom:32px;left:50px;right:50px;border-top:1px solid var(--line);padding-top:12px;color:var(--dim)}
+h1,h2,h3,h4,p{margin:0}h1,h2{letter-spacing:-1.35px;line-height:1.06}h1{font-size:43px}h2{font-size:33px}h3{font-size:19px;margin:21px 0 6px;letter-spacing:-.33px}p{margin-top:8px} h4{margin:0 0 6px}.lead{font-size:17px;line-height:1.37;color:var(--dim);margin:11px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0 13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:right}th{font-size:12px;color:var(--dim);background:#edf3f4}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.card{background:var(--mint);padding:17px;margin:4px 0}
+.big{font-size:49px;font-weight:bold;line-height:1;letter-spacing:-1.75px;color:var(--teal)}.note{background:#fff3e8;border-left:4px solid #ce7745;padding:12px 16px;margin:17px 0 0}.note strong,.red{color:var(--red)}.small,small{font-size:13px;line-height:1.4;color:var(--dim)}
+.bar{background:#ce6846;display:flex;height:11px;margin:10px 0}.bar i{background:var(--teal)}.bar u{background:#efb652}.key{justify-content:flex-start;font-size:13px;color:var(--dim);gap:18px;flex-wrap:wrap;margin:8px 0 10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.tc td{padding:7px 6px}.tc td:nth-child(2),.tc td:nth-child(5){width:17%}.tc td:nth-child(5),.tc th:nth-child(5){border-left:1px solid var(--line)}
+.track{display:flex;gap:7px;justify-content:flex-end;align-items:center;font-weight:bold;color:var(--teal)}
+.meter{width:45px;height:7px;background:#dfe9e8}.meter i{display:block;height:100%;background:currentColor}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:#eef4f5;padding:12px 15px}
+select{display:block;width:100%;font:bold 15px 'Liberation Sans',Arial;color:var(--ink);background:white;border:1px solid #a3bec0;margin-top:5px;padding:6px}
+#plots{padding:4px 0}svg{display:block;width:100%}svg text{font:12px 'Liberation Sans',Arial;fill:var(--dim)}
+.metrics{margin:8px 0;padding:12px 0;border-block:1px solid var(--line);font-size:13px;color:var(--dim)}
+.metrics b{display:block;color:var(--ink);font-size:19px}.line{display:inline-block;width:23px;margin:0 7px 3px 0;border-top:3px solid var(--teal)}.req{border-top:2px dashed #c45a26}
+@page{size:A4;margin:0}
+@media print{body{background:white;font-size:14.5px}header{margin-bottom:21px}footer{bottom:26px;left:39px;right:39px}section{padding:34px 39px 65px;margin:0;height:1122px;break-after:page;overflow:hidden}section:last-of-type{break-after:auto}th,td{padding:5px 7px}.tc td{padding:7px 6px}*{print-color-adjust:exact}select{appearance:none} .web{display:none}}
+@media screen and (max-width:730px){section{margin:8px auto;padding:20px 15px 80px;min-height:0}footer{left:15px;right:15px}h1{font-size:34px}h2{font-size:29px}.grid,.controls{grid-template-columns:1fr}.metrics{flex-wrap:wrap}.table{overflow-x:auto}.tc{min-width:625px}th,td{padding:5px 3px;font-size:12px}.spread{flex-wrap:wrap}header,footer{font-size:10px} .big{font-size:42px}}
+</style>
+{% macro start(n,topic) %}<section><header><b>Tiltrum &nbsp; / &nbsp; 0.5.0</b><span>{{topic}} &nbsp; • &nbsp; 0{{n}}</span></header><main>{% endmacro %}
+{% macro end(n) %}</main><footer><span>Two-wheel robotics &nbsp; / &nbsp; Simulation study</span><span>Locomotion &nbsp; 0{{n}} / 04</span></footer></section>{% endmacro %}
+{{start(1,'Held-out evaluation')}}
+<h1>Balancing in motion</h1>
+<p class="lead">Can a robot calibrated while stationary drive, turn and stop with a payload? Most qualified designs followed simple commands. Braking and square edges exposed the limits.</p>
+<div class="grid">{% for s in summary %}<div class="card">
+<h4>{{engines[loop.index0]}}</h4><div class="big">{{s.pass_pct|pct}}</div>
+<b>{{s.passes|num}} / {{s.starts|num}} full passes</b>
+<div class="bar"><i style="width:{{s.pass_pct}}%"></i><u style="width:{{s.complete_pct-s.pass_pct}}%"></u></div>
+<div class="small">95% interval &nbsp; {{s.low|pct}} – {{s.high|pct}}</div></div>{% endfor %}</div>
+<div class="key">{% for color,label in [('#006e68','Full pass'),('#efb652','Finished outside tolerance'),('#ce6846','Stopped early')] %}<span><i class="dot" style="background:{{color}}"></i>{{label}}</span>{% endfor %}</div>
+<h3>Each qualified design faced 60 fresh starts</h3>
+<table><tr><th>Primary outcome</th><th>Reduced model</th><th>Gazebo</th></tr>
+{% for label,key in [('Designs drawn','designs'),('Profiles qualified','qualified'),('Starts completed without a stop','completed'),('Completed but missed a target','misses'),('Stopped early','stops'),('Designs passing all 60 starts','perfect')] %}<tr><td>{{label}}</td>{% for s in summary %}<td>{{s[key]|num}}</td>{% endfor %}</tr>{% endfor %}
+<tr><td>Pass rate including failed calibration</td>{% for s in summary %}<td>{{s.all_pct|pct}}</td>{% endfor %}</tr></table>
+<p>Of 320 new reduced-model designs, 13 failed to produce a profile and 12 failed validation. Counting all 1,500 unavailable starts as unsuccessful gives 15,535 passes out of 19,200 assigned tests. All 20 Gazebo designs qualified.</p>
+<h3>How to read the numbers</h3>
+<p>Each chassis used one stored four-byte length for 12 routes under five loads. The controller used sensor feedback without world pose or payload coordinates. A full pass required the requested maneuver, accurate tracking and a stable finish. A limit violation ended the trial.</p>
+<p class="small">Intervals resample whole qualified designs 10,000 times. The two panels have different robots. The Gazebo estimate rests on just 20 designs. Both panels use simulated hardware from the same design family.</p>
+<div class="note"><strong>Scope for a paper</strong> &nbsp; These tests support a simulation feasibility claim for short, low-speed travel. They do not establish universal stability, real-world stopping distances or an advantage over other moving controllers.</div>
+{{end(1)}}
+{{start(2,'Maneuvers')}}
+<h2>Turning worked better than braking</h2>
+<p class="lead">Each row covers 1,475 reduced-model starts and 100 Gazebo starts. Pass percentages include every start, including those stopped early.</p>
+<div class="table"><table class="tc"><tr><th>Task</th><th>Reduced</th><th>Passes</th><th>Stops</th><th>Gazebo</th><th>Passes</th><th>Stops</th></tr>
+{% for label,rows in tasks %}<tr><td>{{label}}</td>{% for s in rows %}<td><div class="track"><span class="meter"><i style="width:{{s.pass_pct}}%;color:{{'#006e68' if s.pass_pct>=75 else '#bd552f'}}"></i></span>{{s.pass_pct|pct}}</div></td><td>{{s.passes|num}}</td><td>{{s.stops}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<h3>What counted as a pass</h3>
+<p>The robot had to perform the maneuver and finish within 20 cm and 12° of the goal. From the end of the two-second settling period, RMS errors had to stay within 18 cm for position, 16° for heading, 0.15 m/s for speed and 0.55 rad/s for yaw rate. The last second also had limits on pitch error, speed and turn rate.</p>
+<div class="grid"><div><h3>Braking from 0.40 m/s</h3><p>Gazebo finished all 100 attempts. Of the 48 misses, 33 exceeded the speed error limit, 15 overshot 34 cm and 15 took too long to settle. A trial could miss several targets.</p></div>
+<div><h3>Crossing a square edge</h3><p>In Gazebo, 52 trials met the crossing criterion, 50 also finished and 36 passed. The edge was only 9% of wheel radius, about 3–10 mm. It was a small sill, far below a typical curb.</p></div></div>
+<div class="note"><strong>Why compare two simulators?</strong> &nbsp; The reduced solver follows a geometric wheel path without rigid impact or roll. Gazebo simulates three-dimensional contact with spherical tires, joint clearance and separate rotors. Its 47 sill stops warrant physical investigation.</div>
+{{end(2)}}
+{{start(3,'Recorded trajectories')}}
+<h2>Where did the robot actually go?</h2>
+<p class="lead">Each trace shows the first test design in the selected simulator. These are individual trials. The summary tables cover the full panel.</p>
+<div class="controls">
+{% for label,choices,default in [('Simulator',engines,1),('Maneuver',tasks|map(attribute=0)|list,7),('Payload',loads|map(attribute=0)|list,4)] %}
+<label>{{label}} <select>{% for text in choices %}<option {{'selected' if loop.index0==default else ''}}>{{text}}</option>{% endfor %}</select></label>{% endfor %}</div>
+<div class="key"><span><i class="line"></i>Recorded motion</span><span><i class="line req"></i>Requested motion</span><span id="body"></span></div>
+<div id="plots"></div>
+<div class="metrics" id="metrics"></div>
+<p id="comment"></p>
+<p class="small">Position is measured at the axle. Heading accumulates across full rotations. Traces sample at 20 Hz, while the scores use the full 200 Hz simulation record. The dashed target integrates the commands before any speed or steering limits.</p>
+<p class="small web">Choose another simulator, maneuver or payload above to compare the 120 recorded starts.</p>
+{{end(3)}}
+{{start(4,'Loads, safety and deployment')}}
+<h2>Moving cargo made tracking harder</h2>
+<p class="lead">The offset and sliding tests used the same mass and final location. The moving load shifted over 0.48 s, starting one second into the maneuver.</p>
+<div class="table"><table><tr><th>Load</th><th>Mass / empty</th><th>Height / bare</th><th>Reduced</th><th>Gazebo</th></tr>
+{% for label,rows in loads %}<tr><td>{{label}}</td><td>{{['0','20–55%','20–55%','15–35%','15–35%'][loop.index0]}}</td><td>{{['—','0.65×','1.75×','1.15×','1.15×'][loop.index0]}}</td>{% for s in rows %}<td>{{s.pass_pct|pct}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<p class="small">Each row has 3,540 reduced and 240 Gazebo starts. Height is measured from the axle. These runs intentionally included loads outside earlier stationary recommendations. The stationary loaded check was not an admission rule.</p>
+<h3>Three additional stress tests</h3>
+<table><tr><th>Separate from the 12 tasks</th><th>Reduced passes</th><th>Gazebo passes</th></tr>
+{% for label,rows in stress %}<tr><td>{{label}}</td>{% for s in rows %}<td>{{s.passes|num}} / {{s.starts|num}} &nbsp; · &nbsp; {{s.pass_pct|pct}}</td>{% endfor %}</tr>{% endfor %}</table>
+<p>Commands expired after 150 ms. With command loss, median forward overrun in Gazebo rose from 20.3 to 26.0 cm and the 95th percentile rose from 42.2 to 49.3 cm. All 100 runs finished in each condition. The timeout needs clearance even when the robot keeps balancing.</p>
+<h3>Can the motion loop fit on an Arduino Uno R3?</h3>
+<div class="grid"><div class="card"><h4>Application link test</h4><b>21,644 B flash &nbsp; / &nbsp; 253 B static RAM</b><p class="small">Including the Arduino core, load limit check and placeholder sensor inputs. The motion object occupies 183 B.</p></div><div class="card"><h4>16 MHz AVR emulation</h4><b>1.59 ms peak &nbsp; / &nbsp; 5.00 ms period</b><p class="small">13,600 recorded cycles across six trials. Both wheel outputs matched exactly. The timing probe observed 302 B peak stack.</p></div></div>
+<p>The velocity loop ramps requests and tracks integrated distance. Steering adapts to differential response, then uses the torque left after balancing. A supervisor reduces demands when pitch, wheel slip or actuator effort rises.</p>
+<div class="note"><strong>Before hardware trials</strong> &nbsp; Use separate commissioning and runtime firmware. Add independent motor cutoff, current limits, a catch fixture and a deadline watchdog. Test actual IMU, encoder and motor timing. No physical robot or board was tested.</div>
+{{end(4)}}
+<script>
+const data={{example}},pick=[...document.querySelectorAll("select")],el=x=>document.getElementById(x),fmt=(x,n=2)=>Number(x.toFixed(n));
+function speed(j,t){
+ t=t-2.0025;const trap=(t,a,r)=>Math.max(0,Math.min(1,t/r,(a+r-t)/r));
+ if(t<0||j==3||j==4)return 0;
+ if(j==2)return t>=3?0:.4*Math.min(1,t);
+ if(j==5)return .26*trap(t,4,.8);
+ if(j==6||j==7){let p=j==6?6:4.5;return .24*(trap(t,p,1)+(j==7?trap(t-p-1,p,1):0))}
+ return (j==1?-.25:.25)*trap(t,4,.8);
+}
+function graph(a,b,title,plan,h){
+ const all=a.concat(b),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const l=57,t=27,w=634,H=h-55;
+ let xmin=Math.min(0,...xs),xmax=Math.max(...xs,0),ymin=Math.min(0,...ys),ymax=Math.max(...ys,0);
+ if(plan){
+    const sc=Math.max((xmax-xmin)/w,(ymax-ymin)/H,.0005)*1.16;
+    xmin=(xmin+xmax-sc*w)/2;xmax=xmin+sc*w;ymin=(ymin+ymax-sc*H)/2;ymax=ymin+sc*H;
+ }else{const dy=Math.max(ymax-ymin,.04)*.12;ymin-=dy;ymax+=dy;}
+ const X=x=>l+(x-xmin)*w/(xmax-xmin),Y=y=>t+H-(y-ymin)*H/(ymax-ymin);
+ let o='<svg viewBox="0 0 716 '+h+'" role="img" aria-label="'+title+'"><text x="1" y="15" style="font-size:14px;fill:#163547;font-weight:bold">'+title+'</text>';
+ o+='<rect x="'+l+'" y="'+t+'" width="'+w+'" height="'+H+'" fill="#f4f8f8"/>';
+ for(let i=0;i<=4;i++){
+   let u=xmin+(xmax-xmin)*i/4,xx=X(u),v=ymin+(ymax-ymin)*i/4,yy=Y(v);
+   o+='<path d="M'+xx+','+t+'v'+H+' M'+l+','+yy+'h'+w+'" stroke="#d6e3e3" fill="none"/>';
+   o+='<text x="'+xx+'" y="'+(t+H+16)+'" text-anchor="middle">'+fmt(u)+'</text>';
+   if(plan||i%2==0)o+='<text x="'+(l-8)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(v)+'</text>';
+ }
+ for(let [points,line] of [[a,'stroke="#006e68" stroke-width="2.8"'],[b,'stroke="#c45a26" stroke-width="2" stroke-dasharray="6 4"']]){
+    o+='<polyline fill="none" '+line+' stroke-linejoin="round" points="'+points.map(p=>fmt(X(p[0]))+','+fmt(Y(p[1]))).join(' ')+'"/>';
+ }
+ if(plan){
+   for(let [p,c] of [[b.at(-1),'#c45a26'],[a.at(-1),'#006e68']])o+='<circle fill="'+c+'" stroke="white" stroke-width="1.6" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5"/>';
+ }
+ return o+'</svg>'
+}
+function render(){
+ const [g,j,k]=pick.map(s=>s.selectedIndex),d=data[g][12*k+j],p=d.points.map(z=>z.map(v=>v/1e4));
+ el("body").textContent="Empty "+d.mass+" kg   ·   Cargo "+d.load+" kg";
+ el("plots").innerHTML=graph(p.map(r=>[r[1],r[2]]),p.map(r=>[r[4],r[5]]),"Plan view  ·  forward x and lateral y (m)  ·  dots mark endpoints",true,268)+
+ graph(p.map(r=>[r[0],r[7]]),p.map(r=>[r[0],speed(j,r[0])]),"Forward speed (m/s) over time (s)",false,134)+
+ graph(p.map(r=>[r[0],r[3]*180/Math.PI]),p.map(r=>[r[0],r[6]*180/Math.PI]),"Heading (degrees) over time (s)",false,134);
+ el("metrics").innerHTML=[["Outcome",d.passed?"Pass":d.complete?"Miss":"Stopped"],["Endpoint error",d.end+" cm"],["Heading error",d.error+"°"],["RMS speed error",d.speed+" m/s"]].map(s=>s[0]+'<b>'+s[1]+'</b>').map(s=>'<div>'+s+'</div>').join('');
+ el("comment").textContent=(d.passed?"The run met all requirements.":!d.complete?"The trial stopped early.":d.end>20?"The robot finished the route but missed the 20 cm endpoint tolerance.":d.error>12?"The robot finished outside the 12° heading tolerance.":"The robot finished but missed at least one tracking, action or settling requirement.")+(k==4?" Cargo moved between 3.00 and 3.48 seconds.":"");
+}
+pick.forEach(s=>s.addEventListener("change",render));render();
+</script></html>

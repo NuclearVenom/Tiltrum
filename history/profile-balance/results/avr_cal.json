@@ -1,0 +1,22 @@
+{
+  "name": "cal",
+  "files": 4,
+  "samples": 8000,
+  "objectBytes": 302,
+  "stackObserved": 180,
+  "setupStackObserved": 94,
+  "medianUs": 2845.0625,
+  "p99Us": 3492.9375,
+  "maxUs": 3652.625,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 76,
+    "2000": 1662,
+    "2500": 8000,
+    "3000": 8000
+  }
+}

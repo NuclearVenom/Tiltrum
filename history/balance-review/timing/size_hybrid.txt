@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  15006	    272	     49	  15327	   3bdf	../build/avr/hybrid.elf

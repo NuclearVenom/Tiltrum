@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a two-wheel robot reuse its calibration?</title>
+<style>
+:root{--bg:#f4f5f1;--ink:#162f39;--muted:#506470;--line:#d5e0df;--accent:#006c60;--red:#a54421;--sand:#fbf1df;--blue:#526e8d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:44px 24px 80px}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(32px,4.5vw,52px);line-height:1.05;letter-spacing:-.043em;max-width:890px}
+h2{font-size:23px;letter-spacing:-.024em;line-height:1.22}
+h3{font-size:17px;margin-top:20px}
+p{max-width:85ch}.kicker{font-size:12px;font-weight:780;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
+.sub,small,label,.note{color:var(--muted)}small,label,.note{font-size:14px}
+.box{background:#fff;padding:24px 26px;border:1px solid var(--line);border-radius:12px;margin:16px 0;min-width:0}
+select,button,input{font:600 14px system-ui;color:var(--ink);border:1px solid #b9c8ca;border-radius:7px;background:#fff;padding:10px 12px;min-height:42px;max-width:100%}
+button,select{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+select{margin-left:8px}
+.row,.switch,.inline{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.row{justify-content:space-between;margin-bottom:12px}
+#toolbar{margin:26px 0 12px}.switch{gap:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border-radius:10px;overflow:hidden;background:var(--ink);color:#f9faf7}
+.card{padding:22px 24px;border-right:1px solid #42616c}
+.card b{display:block;font-size:clamp(29px,3.5vw,44px);line-height:1.13;letter-spacing:-.035em;margin:9px 0;color:#a4eddb}
+.card:last-child b{color:#ffd498}
+.card small{color:#e1e8e9;font-size:14px}
+.message{padding:13px 16px;border-left:3px solid var(--accent);background:#eef7f3;color:#19433f;margin:16px 0 4px;font-size:15px}
+.table{overflow:auto}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px}
+td,th{padding:11px 13px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:13px;color:var(--muted);font-weight:640}
+td:first-child,th:first-child{text-align:left;padding-left:5px}
+tr:last-child td{border:0}tr.pick{color:var(--accent);font-weight:700;background:#f0f8f5}
+.barrow{display:grid;grid-template-columns:145px 1fr 92px;gap:14px;align-items:center;font-size:14px;padding:8px 0}
+.tracks{display:grid;gap:4px}.track{background:#e9edeb;height:9px;border-radius:2px;overflow:hidden}
+.fill{height:100%;background:var(--blue)}.fill.green{background:var(--accent)}
+.values{font-size:13px;text-align:right}.values b{color:var(--accent)}
+.legend{color:var(--muted);font-size:14px;margin:10px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--blue);margin-right:5px}.dot.green{background:var(--accent);margin-left:14px}
+code,pre{font:14px/1.65 ui-monospace,monospace}
+pre{background:#132f39;color:#e3fff5;border-radius:8px;padding:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.blue{color:var(--blue)}.fail{color:var(--red)}.pass{color:var(--accent)}
+input[type=range]{padding:0;flex:1;min-width:150px;accent-color:var(--accent)}
+#num{width:94px}.note:last-child{margin-bottom:0}
+@media (max-width:690px){
+main{padding:26px 12px 58px}.box{padding:18px 14px}.cards{grid-template-columns:1fr}
+.card{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid #42616c;border-right:0;padding:13px 15px}
+.card small{grid-column:1/-1}.card b{margin:2px 0;font-size:27px}
+select{margin:4px 0 0 0;display:block}.barrow{grid-template-columns:100px 1fr 53px;gap:9px;font-size:13px}.values{font-size:12px}
+td,th{padding:9px}h2{font-size:20px}
+}
+</style></head>
+<body><main>
+<p class="kicker">Two-wheel control &nbsp; / &nbsp; Arduino Uno &nbsp; / &nbsp; 200 Hz</p>
+<h1>Can a robot reuse its calibration?</h1>
+<p class="sub">Each robot balances for 10 seconds. If it settles and the estimates pass the checks, the calibration program saves four numbers. A fresh program loads them and starts again with no motion history.</p>
+<div class="row" id="toolbar"><div class="switch" id="tabs"></div>
+<label>Deployment mode<select id="mode"><option value="hybrid">Hybrid</option><option value="adaptive" selected>Adaptive</option><option value="fixed">Fixed</option></select></label></div>
+<p class="note" id="intro"></p>
+<div class="cards" id="cards" aria-live="polite"></div>
+<article class="box">
+<h2>From calibration to deployment</h2>
+<p class="note">The last column counts every planned test. A rejected calibration leaves the robot disarmed and contributes zero passes across its seven tests. The other columns cover robots with a profile.</p>
+<div id="mainTable" class="table"></div>
+<div class="message" id="interpret"></div>
+</article>
+<article class="box">
+<div class="row"><h2>What changed after restart?</h2><label>Calibration attempts<select id="attempts"><option value="">One attempt</option><option value="_two_attempts">Up to two attempts</option></select></label></div>
+<p class="note">Seven scenarios use changed battery voltage and floor conditions. Cold starts relearn from defaults on the same approved robots. The retry uses an opposite initial lean and fresh sensor noise.</p>
+<div class="legend" id="legend"></div>
+<div id="bars"></div>
+<div class="message" id="pair"></div>
+</article>
+<article class="box">
+<h2>Inspect a simulated robot</h2>
+<p class="note">Review an individual export and its restart results. Each row uses the same robot, sensors and disturbances. This example profile only applies to its simulated design.</p>
+<div class="inline"><label for="num">Design</label><input type="number" min="0" id="num" value="0">
+<input type="range" min="0" id="range" value="0" aria-label="Robot index"><button id="next">Next rejection</button></div>
+<p id="spec" style="margin-top:10px"></p>
+<div id="profile"></div>
+<div class="table" id="bot"></div>
+</article>
+<article class="box">
+<h2>How much time remains for other code?</h2>
+<p>On a 16 MHz Uno, a 200 Hz loop has 5 ms to finish each update. Move the slider to reserve a constant amount for sensor reads, fusion, other tasks and output.</p>
+<div class="inline"><input id="budget" type="range" min="0" max="3000" step="500" value="1000" aria-label="Other work in microseconds"><b id="time"></b></div>
+<div class="table" id="cpu"></div>
+<p class="note">Timing uses an instruction emulator replaying recorded 3D measurements. The extra workload is an arithmetic budget added to each sample. Real firmware may have interrupt bursts and blocking calls. Memory figures include the Arduino core and a stand-in sensor adapter, excluding the stack and real drivers.</p>
+<div class="message" id="late"></div>
+</article>
+<article class="box">
+<h2>How to read the evidence</h2>
+<p>Fixed locks all four estimates. Hybrid updates pitch response. Adaptive updates all four. Every mode keeps live feedback, payload tracking and torque limits. Cold starts use adaptive control with factory defaults.</p>
+<p>The reduced model tracks forward motion, pitch, yaw and two separate drives. Gazebo also simulates 3D contact and roll. Both use backlash, armature inertia, voltage limits, friction, quantized encoders, IMU noise and delay. The two populations are independent.</p>
+<p class="note">A pass requires a full 10 seconds with peak travel ≤75 cm. Last-second RMS limits are 2° of pitch balance error, 6 cm/s of speed and 10 cm of displacement. Heading is scored separately. Intervals resample entire designs. No physical robot was tested.</p>
+</article></main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id), pretty=n=>(+n).toLocaleString('en-US'), pct=(x,n=2)=>(+x).toFixed(n)+'%', ratio=(x,y)=>pct(100*x/y), title=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const names={fast:'Reduced model',gazebo:'ROS 2 + Gazebo'},modes=['cold_paired','fixed','hybrid','adaptive'];
+const label=m=>m==='cold_paired'?'Cold start':title(m);
+const scenarios=['Empty','Low load','High load','Off-center','Sliding load','Push','Combined stress'];
+let panel='fast';
+const get=(p,m,s='All')=>D.summary.find(t=>t.group===p&&t.mode===m&&t.scenario===s);
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([sel,...cols])=>'<tr class="'+(sel?'pick':'')+'">'+cols.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function update(){
+ const m=$('mode').value,all=get(panel,m),same=get(panel+'_restart',m),second=get(panel+'_two_attempts',m);
+ const n=+all.designs_total, ok=+all.designs_ran;
+ $('intro').textContent=names[panel]+' · '+pretty(n)+' previously unseen designs · One calibration attempt per robot in the figures below.';
+ $('cards').innerHTML=[
+ ['Profile exported',ratio(ok,n),pretty(ok)+' of '+pretty(n)+' designs'],
+ ['Restart in original conditions',pct(same.conditional_pct),pretty(same.passes)+' of '+pretty(ok)+' profiled robots'],
+ ['Changed conditions',pct(all.conditional_pct),pretty(all.passes)+' of '+pretty(all.qualified_trials)+' profiled trials']
+ ].map(([a,b,c])=>'<div class="card"><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>').join('');
+ $('mainTable').innerHTML=table(['Mode','Changed trials passed','Passed all seven','After reload','End to end'],modes.map(x=>{
+    let r=get(panel,x);
+    return [m===x,label(x),pretty(r.passes)+' / '+pretty(r.qualified_trials),pretty(r.all_pass_designs)+' / '+pretty(ok),pct(r.conditional_pct),r.end_to_end_pct?pct(r.end_to_end_pct):'—'];
+ }));
+ const cold=get(panel,'cold_all');
+ $('interpret').textContent=title(m)+' passed '+pretty(all.passes)+' of '+pretty(all.opportunities)+' planned tests ('+pct(all.end_to_end_pct)+'). A second attempt added '+(+second.designs_ran-ok)+' accepted profiles. The resulting rate was '+pct(second.end_to_end_pct)+'. With no calibration requirement, adaptive cold starts passed '+pretty(cold.passes)+' of '+pretty(cold.opportunities)+' ('+pct(cold.conditional_pct)+').';
+ const p=panel+$('attempts').value;
+ $('legend').innerHTML='<span class="dot"></span>Cold start<span class="dot green"></span>'+label(m)+' reload';
+ $('bars').innerHTML=scenarios.map(s=>{
+    let v=['cold_paired',m].map(x=>get(p,x,s));
+    return '<div class="barrow"><span>'+s+'</span><div class="tracks">'+v.map((r,j)=>'<div class="track"><div class="fill '+(j?'green':'')+'" style="width:'+r.conditional_pct+'%"></div></div>').join('')+'</div><div class="values">'+pct(v[0].conditional_pct,1)+'<br><b>'+pct(v[1].conditional_pct,1)+'</b></div></div>';
+ }).join('');
+ let c=D.comparisons.find(r=>r.group===p&&r.mode===m&&r.baseline==='cold_paired');
+ $('pair').textContent='On '+pretty(c.designs)+' matched designs, '+label(m).toLowerCase()+' reload gained '+c.gained+' passes and lost '+c.lost+' relative to cold starts. The difference was '+(+c.net_pp).toFixed(2)+' percentage points, with a 95% paired interval from '+(+c.lo95_pp).toFixed(2)+' to '+(+c.hi95_pp).toFixed(2)+' points.';
+ const late=get('fast_late',m),base=get('fast',m);
+ $('late').textContent='In a separate reduced-model test, the driver held the previous command every 20th update. '+label(m)+' went from '+pretty(base.passes)+' to '+pretty(late.passes)+' passes out of '+pretty(base.qualified_trials)+'. This tests missed motor writes independently of the slider.';
+ robot(+$('num').value);cpu();
+}
+function robot(i){
+ const a=D.machines[panel];i=Math.max(0,Math.min(a.length-1,Math.round(i)||0));
+ $('range').value=$('num').value=i;
+ const [id,status,params,runs,mass,radius,height,retry]=a[i];
+ $('spec').textContent=mass.toFixed(2)+' kg body · '+(1000*radius).toFixed(1)+' mm wheel radius · '+(height*100).toFixed(1)+' cm center height · First attempt '+status+(retry?' · Retry accepted':'');
+ $('profile').innerHTML=params?'<pre>// Simulated design '+id+' · length, response, yaw gain, mismatch\nconstexpr tw::Profile robotProfile = {\n    '+params.map(x=>x.toExponential(9)+'f').join(', ')+'\n};</pre>':'<p class="fail">No profile exported. Only the independent cold start ran.</p>';
+ $('bot').innerHTML=table(['Scenario','Cold','Fixed','Hybrid','Adaptive'],scenarios.map((s,j)=>[false,s,...runs.map(v=>v?(v[j]==='1'?'<b class="pass">Pass</b>':'<b class="fail">Fail</b>'):'—')]));
+}
+function cpu(){
+ let n=$('budget').value;
+ $('time').textContent=(+n/1000).toFixed(1)+' ms reserved';
+ $('cpu').innerHTML=table(['Mode','Max control','Over budget / samples','Flash','Static RAM'],Object.entries(D.timing).map(([k,v])=>[k===$('mode').value,k==='cal'?'Calibration':title(k),(v.maxUs/1000).toFixed(3)+' ms',pretty(v.overruns[n])+' / '+pretty(v.samples),pretty(v.flash)+' B',pretty(v.ram)+' B']));
+}
+function select(p){
+ panel=p;
+ const n=D.machines[p].length;
+ $('num').max=$('range').max=n-1;$('num').value=0;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.value===p));
+ update();
+}
+$('tabs').innerHTML=Object.keys(D.machines).map(k=>'<button value="'+k+'">'+names[k]+'</button>').join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>select(b.value));
+$('mode').onchange=$('attempts').onchange=update;
+$('range').oninput=e=>robot(+e.target.value);
+$('num').onchange=e=>robot(+e.target.value);
+$('budget').oninput=cpu;
+$('next').onclick=()=>{
+ const a=D.machines[panel],start=+$('num').value;
+ for(let j=1;j<=a.length;j++){let k=(start+j)%a.length;if(a[k][1]!=='accepted'){robot(k);return;}}
+};
+select('fast');
+</script></body></html>

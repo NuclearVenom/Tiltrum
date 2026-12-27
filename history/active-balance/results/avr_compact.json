@@ -1,0 +1,24 @@
+{
+  "name": "compact",
+  "files": 14,
+  "samples": 28000,
+  "objectBytes": 126,
+  "stackObserved": 218,
+  "setupStackObserved": 197,
+  "medianUs": 839.8125,
+  "p99Us": 1091.1875,
+  "maxUs": 1121.1875,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 0,
+    "2000": 0,
+    "2500": 0,
+    "3000": 0,
+    "3500": 0,
+    "4000": 1028
+  }
+}

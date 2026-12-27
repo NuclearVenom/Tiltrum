@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  17694	    272	     49	  18015	   465f	../build/avr/adaptive.elf

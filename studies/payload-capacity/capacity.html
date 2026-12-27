@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Payload capacity after calibration</title><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+:root{--ink:#153047;--teal:#006960;--line:#c5d7df;--muted:#476173;--plum:#814224}
+body{margin:0;font:10.45pt/1.34 'Liberation Sans',Arial,sans-serif;color:#193347;background:#e3e9ed;font-variant-numeric:tabular-nums}
+section{background:white;margin:auto;width:210mm;height:296.8mm;position:relative;padding:12mm 16mm 16mm;break-after:page}
+section:last-child{break-after:auto}
+@media screen{section{margin:18px auto;box-shadow:0 3px 15px #163b481f}}
+header,footer{display:flex;justify-content:space-between;letter-spacing:.7pt;color:var(--muted);font-size:8pt;font-weight:700}
+header{border-bottom:1.3pt solid var(--ink);padding-bottom:2.8mm;margin-bottom:5.6mm}
+footer{position:absolute;bottom:9mm;left:16mm;right:16mm;border-top:.8pt solid var(--line);padding-top:2.5mm}
+header b,footer b,.label{color:var(--teal)}
+.label{font-weight:bold;font-size:9.4pt;letter-spacing:1.1pt;text-transform:uppercase;margin:0 0 2mm}
+h1,h2,h3,p{margin:0}
+h1,h2{font:700 26pt/1.04 'Liberation Serif',serif;letter-spacing:-.6pt;color:var(--ink)}
+h1{font-size:30pt}
+.lead{font-size:11.6pt;line-height:1.3;color:#334f60;margin:2.9mm 0 3.6mm}
+h3{font-size:12.7pt;line-height:1.23;margin:4mm 0 1.4mm;color:var(--ink)}
+p{margin-bottom:2.5mm}p:last-child{margin-bottom:0}
+.small{color:var(--muted);font-size:9.3pt;line-height:1.31}
+.box{background:#e9f5f1;border-left:1mm solid var(--teal);padding:2.85mm 4.2mm;margin:3.3mm 0}
+.risk{background:#fff2e5;border-color:#b76129}.risk b{color:var(--plum)}
+strong{color:var(--teal)}
+table{border-collapse:collapse;width:100%;line-height:1.26;font-size:10.05pt;margin:2.7mm 0 3.2mm}
+td,th{padding:2mm 2.1mm;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:white;background:var(--ink);font-size:9.45pt;border:none}
+tr:nth-child(even) td{background:#f1f6f8}tr.focus td{background:#e1f3ee;color:#005e58;font-weight:700}
+td:first-child,th:first-child{text-align:left}
+.tight td,.tight th{padding:1.32mm 1.85mm;font-size:9.6pt}
+.plain td{white-space:normal;text-align:left;vertical-align:top}.plain td:first-child{width:23%;font-weight:bold;color:var(--ink)}.plain th{text-align:left}
+.bars{margin:4mm 0}.bars div{margin:2mm 0;display:grid;grid-template-columns:31mm 1fr 1fr;gap:4.5mm;font-size:10pt;align-items:center}
+.bars .bar{position:relative;background:#e8eff1;height:5mm;margin-right:15mm}
+.bar i{background:#227c74;height:100%;display:block}.bar.blue i{background:#406b8e}
+.bar b{position:absolute;right:-15mm;top:0;font-size:9.55pt}.barhead{color:var(--muted);font-size:9.25pt}
+.cards{display:flex;gap:3mm;margin:4mm 0}.cards div{background:#eef5f6;padding:3.1mm;flex:1;border-top:1mm solid var(--teal);font-size:9.55pt;line-height:1.3}
+.cards b{display:block;font-size:18pt;color:var(--teal);letter-spacing:-.55pt;margin-bottom:.9mm}
+code{font:9pt 'Liberation Mono',monospace}a{color:var(--teal);text-decoration:none}
+
+.label{font-size:8.5pt;text-transform:uppercase;letter-spacing:1.2pt;font-weight:bold;margin-bottom:2.6mm}
+h1{font-size:28pt}h2{font-size:25pt}.box{margin:3.4mm 0}
+svg{display:block;width:100%;margin:2mm 0}svg text{font:12px 'Liberation Sans';fill:#476173}
+#p3 .tight td,#p3 .tight th{font-size:9.25pt;padding:1.12mm 1.55mm}
+#p2 .legend{font-size:9.4pt;color:#476173}
+
+#p1 .tight td,#p1 .tight th{font-size:9.4pt;padding:1.6mm 1.45mm}
+#p4 .tight td,#p4 .tight th{font-size:9.3pt;padding:1.16mm 1.5mm}
+.stack{height:7mm;display:flex;font-weight:bold;font-size:9.5pt;align-items:stretch;color:white}
+.stack span{display:flex;align-items:center;justify-content:center}
+.line{display:grid;grid-template-columns:34mm 1fr;align-items:center;margin:2.6mm 0;font-weight:600;font-size:10pt}
+</style></head><body><section id="p1"><header><b>TWO-WHEEL BALANCE &nbsp; / &nbsp; PAYLOAD CAPACITY</b><span>RESULTS</span></header><main><div class="label">01 &nbsp; / &nbsp; Automatic post-calibration estimates</div><h1>How much can a two-wheel robot carry?</h1>
+<p class="lead">The controller estimates two provisional limits from unloaded release data. It retained 65.02% of successful starts in the reduced-model sweep while screening out 1,785 of the 1,813 starts that reached a physical stop.</p>
+<div class="cards"><div><b>69.7%</b>Mean centered limit as a fraction of empty weight</div><div><b>25.6%</b>Mean offset or moving limit as a fraction of empty weight</div><div><b>2 bytes</b>Added to the four-byte balance coefficient for the two limits</div></div>
+<p class="small">Averages include zero recommendations across all 1,450 qualified reduced designs. The robot’s mass, including its wheels, must be supplied to convert percentages into grams.</p>
+<h3>Four mass levels on previously unseen robots</h3>
+<p>In the reduced model, 1,450 of 1,536 designs passed calibration. In ROS 2 Jazzy with Gazebo Harmonic, 48 of 48 passed. Each qualified chassis received 16 loaded starts. Every proposed rejection was run in simulation so its outcome could be checked.</p>
+<table class="tight"><thead><tr><th>Engine</th><th>Policy</th><th>Admitted</th><th>Passed</th><th>Stops</th><th>Pass rate¹</th><th>Retained²</th></tr></thead><tbody><tr><td>Reduced</td><td>All loads</td><td>23,200</td><td>21,172</td><td>1,813</td><td>91.26%</td><td>100.00%</td></tr><tr><td></td><td>Fixed 40%</td><td>11,600</td><td>11,286</td><td>260</td><td>97.29%</td><td>53.31%</td></tr><tr class="focus"><td></td><td>Estimated</td><td>13,810</td><td>13,765</td><td>28</td><td>99.67%</td><td>65.02%</td></tr><tr><td>Gazebo</td><td>All loads</td><td>768</td><td>677</td><td>81</td><td>88.15%</td><td>100.00%</td></tr><tr><td></td><td>Fixed 40%</td><td>384</td><td>364</td><td>17</td><td>94.79%</td><td>53.77%</td></tr><tr class="focus"><td></td><td>Estimated</td><td>468</td><td>459</td><td>7</td><td>98.08%</td><td>67.80%</td></tr></tbody></table>
+<p class="small">¹ Passed among admitted starts. &nbsp;² Share of all otherwise successful starts the policy kept. A fixed 40% policy admits both lower levels regardless of robot or layout. Physical stops are a subset of failures. All three policies use the same balance feedback.</p>
+<h3>What did the estimated limits reject?</h3>
+<table class="tight"><thead><tr><th>Engine</th><th>Admitted</th><th>Good withheld</th><th>Stops withheld</th><th>Stop rate</th><th>95% interval</th></tr></thead><tbody><tr><td>Reduced</td><td>59.53%</td><td>7,407</td><td>1,785</td><td>0.20%</td><td>0.12–0.30%</td></tr><tr><td>Gazebo</td><td>60.94%</td><td>218</td><td>74</td><td>1.50%</td><td>0.21–3.56%</td></tr></tbody></table>
+<p class="small">The stop rate is conditional on admission. Percentile intervals resample complete chassis 10,000 times, keeping all loads together. A zero-width interval with no observed stops cannot establish zero risk. Robots are independent draws from the same modeled family, with different samples in each simulator.</p>
+<div class="box risk"><b>Decision.</b> Use these numbers to plan supervised proof tests. A nonzero estimate cannot establish a rated working load. At the predicted limits, 10 of 336 extra Gazebo starts reached a physical stop. Use a catch fixture and an independent shutdown.</div>
+</main><footer><span>UNO &nbsp; / &nbsp; 200 HZ &nbsp; / &nbsp; SIMULATION STUDY</span><b>26 DEC 2026 &nbsp; &nbsp; 01 / 05</b></footer></section><section id="p2"><header><b>TWO-WHEEL BALANCE &nbsp; / &nbsp; PAYLOAD CAPACITY</b><span>CAPACITY</span></header><main><div class="label">02 &nbsp; / &nbsp; What the estimator returns</div><h2>Two limits for the same chassis</h2>
+<p class="lead">The model chooses 0%, 20%, 40%, 60% or 80% of unloaded mass. Zero withholds all positive loads for that class. An 80% result is the ceiling of this experiment.</p>
+<h3>Recommendations by load class</h3>
+<p class="small">Each bar represents the 1,450 qualified reduced-model designs. Segments run from 0% to 80% left to right. The table gives chassis counts in each segment.</p>
+<div class="line"><span>Centered</span><div class="stack"><span style="background:#546374;width:2.0689655172413794%"></span><span style="background:#577991;width:4.413793103448276%"></span><span style="background:#396890;width:9.448275862068966%">40%</span><span style="background:#147b86;width:11.172413793103448%">60%</span><span style="background:#006255;width:72.89655172413794%">80%</span></div></div><div class="line"><span>Offset / moving</span><div class="stack"><span style="background:#546374;width:19.724137931034484%">0%</span><span style="background:#577991;width:43.51724137931034%">20%</span><span style="background:#396890;width:26.482758620689655%">40%</span><span style="background:#147b86;width:9.793103448275861%">60%</span><span style="background:#006255;width:0.4827586206896552%"></span></div></div>
+<table class="tight"><thead><tr><th>Engine</th><th>Load class</th><th>0%</th><th>20%</th><th>40%</th><th>60%</th><th>80%</th><th>High¹</th><th>Low¹</th></tr></thead><tbody><tr><td>Reduced</td><td>Centered</td><td>30</td><td>64</td><td>137</td><td>162</td><td>1,057</td><td>21</td><td>362</td></tr><tr><td>Reduced</td><td>Offset / moving</td><td>286</td><td>631</td><td>384</td><td>142</td><td>7</td><td>16</td><td>1,297</td></tr><tr><td>Gazebo</td><td>Centered</td><td>1</td><td>1</td><td>5</td><td>6</td><td>35</td><td>4</td><td>10</td></tr><tr><td>Gazebo</td><td>Offset / moving</td><td>11</td><td>16</td><td>14</td><td>7</td><td>0</td><td>3</td><td>39</td></tr></tbody></table>
+<p class="small">¹ High and Low are estimates above or below the observed limit. Both layouts in a class must pass at every step up to the observed limit. A failure at 40% therefore caps the observed result at 20%, even if a higher step passed. This test does not establish safety at every intermediate mass.</p>
+<h3>What happened at the exact proposed limit?</h3>
+<p>A supplementary check tested each nonzero estimate in four additional launches. The two layouts each received starts in both pitch directions, with fresh noise, initial gear position, grade, voltage, grip and lean. The same predictions were used throughout.</p>
+<table class="tight"><thead><tr><th>Engine</th><th>Load class</th><th>Limits</th><th>Starts</th><th>Stops</th><th>Passed</th><th>Failed ≥1²</th></tr></thead><tbody><tr><td>Reduced</td><td>Centered</td><td>1,420</td><td>5,680</td><td>41</td><td>98.98%</td><td>51</td></tr><tr><td>Reduced</td><td>Offset / moving</td><td>1,164</td><td>4,656</td><td>7</td><td>99.63%</td><td>16</td></tr><tr><td>Gazebo</td><td>Centered</td><td>47</td><td>188</td><td>7</td><td>96.28%</td><td>6</td></tr><tr><td>Gazebo</td><td>Offset / moving</td><td>37</td><td>148</td><td>3</td><td>97.30%</td><td>4</td></tr></tbody></table>
+<p class="small">² Number of proposed limits with at least one failed start, including settling failures. One robot can contribute to both classes. These repeats are separate from the main sweep.</p>
+<div class="box"><b>Example from the emulated Uno.</b> One simulated profile returned 60% for a fixed centered load and 20% for an offset or moving load. At a user-entered empty mass of 2,041 g these become 1,224 g and 408 g after rounding down. A proposed 500 g load exceeds the second estimate by 92 g.</div>
+<h3>Why an empty weight is necessary</h3>
+<p>Proportional changes to mass, inertia and motor torque can produce similar unloaded motion. Pitch and encoder data provide evidence of control authority relative to mass. An external measurement supplies the absolute scale.</p>
+</main><footer><span>UNO &nbsp; / &nbsp; 200 HZ &nbsp; / &nbsp; SIMULATION STUDY</span><b>26 DEC 2026 &nbsp; &nbsp; 02 / 05</b></footer></section><section id="p3"><header><b>TWO-WHEEL BALANCE &nbsp; / &nbsp; PAYLOAD CAPACITY</b><span>TRANSFER TEST</span></header><main><div class="label">03 &nbsp; / &nbsp; Ordinary and severe starts</div><h2>Testing new payload requests</h2>
+<p class="lead">In four new scenarios per qualified robot, cargo weighed 40–80% of the bare body mass. The estimator still used total empty mass, including wheels.</p>
+<table class="tight"><thead><tr><th>Engine</th><th>Policy</th><th>Admitted</th><th>Passed</th><th>Stops</th><th>Pass rate¹</th><th>Retained²</th></tr></thead><tbody><tr><td>Reduced</td><td>All loads</td><td>5,800</td><td>5,486</td><td>260</td><td>94.59%</td><td>100.00%</td></tr><tr><td></td><td>Fixed 40%</td><td>1,315</td><td>1,284</td><td>23</td><td>97.64%</td><td>23.41%</td></tr><tr class="focus"><td></td><td>Estimated</td><td>2,878</td><td>2,867</td><td>8</td><td>99.62%</td><td>52.26%</td></tr><tr><td>Gazebo</td><td>All loads</td><td>192</td><td>175</td><td>12</td><td>91.15%</td><td>100.00%</td></tr><tr><td></td><td>Fixed 40%</td><td>44</td><td>42</td><td>1</td><td>95.45%</td><td>24.00%</td></tr><tr class="focus"><td></td><td>Estimated</td><td>104</td><td>103</td><td>1</td><td>99.04%</td><td>58.86%</td></tr></tbody></table>
+<p class="small">¹ Success among admitted requests. &nbsp;² Share of otherwise successful starts retained. An unknown or severe operating condition cannot receive a positive recommendation.</p>
+<h3>How load placement changed the outcome</h3>
+<table class="tight"><thead><tr><th>Engine</th><th>Layout</th><th>Requests</th><th>Admitted</th><th>Passed</th><th>Stops</th><th>All-load stops</th></tr></thead><tbody><tr><td>Reduced</td><td>Low load</td><td>1,450</td><td>1,220</td><td>1,220</td><td>0</td><td>5</td></tr><tr><td>Reduced</td><td>High load</td><td>1,450</td><td>1,228</td><td>1,218</td><td>8</td><td>23</td></tr><tr><td>Reduced</td><td>Off-center</td><td>1,450</td><td>215</td><td>214</td><td>0</td><td>155</td></tr><tr><td>Reduced</td><td>Sliding load</td><td>1,450</td><td>215</td><td>215</td><td>0</td><td>77</td></tr><tr><td>Gazebo</td><td>Low load</td><td>48</td><td>40</td><td>40</td><td>0</td><td>0</td></tr><tr><td>Gazebo</td><td>High load</td><td>48</td><td>41</td><td>40</td><td>1</td><td>1</td></tr><tr><td>Gazebo</td><td>Off-center</td><td>48</td><td>12</td><td>12</td><td>0</td><td>6</td></tr><tr><td>Gazebo</td><td>Sliding load</td><td>48</td><td>11</td><td>11</td><td>0</td><td>5</td></tr></tbody></table>
+<p>All nine stops among accepted loads across both simulators involved high-mounted cargo. Empty and push-only runs were separate diagnostics.</p>
+<h3>When a mass limit is insufficient</h3>
+<p>Combined stress added a push, moving cargo, poor grip, weaker motors and delay. The external condition flag excluded every start. The last two columns show what a mass check alone would miss.</p>
+<table class="tight"><thead><tr><th>Engine</th><th>Severe starts</th><th>Stops if all run</th><th>Inside mass limit</th><th>Stops inside limit</th></tr></thead><tbody><tr><td>Reduced</td><td>1,450</td><td>536</td><td>209</td><td>19</td></tr><tr><td>Gazebo</td><td>48</td><td>22</td><td>8</td><td>1</td></tr></tbody></table>
+<div class="box risk"><b>External interlock.</b> Verify the floor, mount, battery and drive health independently before release. The estimator cannot anticipate a push or prevent a fall if the motors run out of torque.</div>
+</main><footer><span>UNO &nbsp; / &nbsp; 200 HZ &nbsp; / &nbsp; SIMULATION STUDY</span><b>26 DEC 2026 &nbsp; &nbsp; 03 / 05</b></footer></section><section id="p4"><header><b>TWO-WHEEL BALANCE &nbsp; / &nbsp; PAYLOAD CAPACITY</b><span>VALIDATION</span></header><main><div class="label">04 &nbsp; / &nbsp; Individual robot risk</div><h2>Where the screen still fails</h2>
+<p class="lead">The table counts each chassis once per class across all admitted masses.</p>
+<table class="tight"><thead><tr><th>Engine</th><th>Drive set</th><th>Load class</th><th>Qualified</th><th>Positive</th><th>Any stop</th><th>Risk¹</th></tr></thead><tbody><tr><td>Reduced</td><td>Standard</td><td>Centered</td><td>952</td><td>943</td><td>2</td><td>0.21%</td></tr><tr><td>Reduced</td><td>Standard</td><td>Offset / moving</td><td>952</td><td>850</td><td>4</td><td>0.47%</td></tr><tr><td>Reduced</td><td>Weak</td><td>Centered</td><td>498</td><td>477</td><td>12</td><td>2.52%</td></tr><tr><td>Reduced</td><td>Weak</td><td>Offset / moving</td><td>498</td><td>314</td><td>6</td><td>1.91%</td></tr><tr><td>Gazebo</td><td>Standard</td><td>Centered</td><td>24</td><td>24</td><td>2</td><td>8.33%</td></tr><tr><td>Gazebo</td><td>Standard</td><td>Offset / moving</td><td>24</td><td>21</td><td>1</td><td>4.76%</td></tr><tr><td>Gazebo</td><td>Weak</td><td>Centered</td><td>24</td><td>23</td><td>1</td><td>4.35%</td></tr><tr><td>Gazebo</td><td>Weak</td><td>Offset / moving</td><td>24</td><td>16</td><td>1</td><td>6.25%</td></tr></tbody></table>
+<p class="small">¹ Among robots given a positive limit, the percentage reaching at least one physical stop at or below that limit. The 1% development target was exceeded in the reduced weak-motor group for both load classes. This target was used to choose model settings and is not a guaranteed bound.</p>
+<div class="box risk"><b>Counting each robot once.</b> Of those with a positive estimate, 23 of 1,420 reduced designs and 4 of 47 Gazebo designs hit a stop on an admitted start. At the exact proposed limits in extra runs, 41 of 1,420 and 8 of 47 hit a stop.</div>
+<h3>What was learned from calibration?</h3>
+<p>Each guarded 10 s fit started with an unloaded 3–5° lean. A candidate then underwent independent 6 s releases near +3.5° and −3.5°. The observer measured forward travel, pitch and yaw response, wheel speed, drive effort, saturation and estimated reserve. It combined both directions into 16 integer features including effective pitch length.</p>
+<p>An offline random forest used 1,448 training chassis and 490 separate tuning chassis, all from the development simulator. Sixteen trees with depth at most five score failures at each mass. Each physical stop receives full loss, other failures receive 0.30 and passes receive zero. A higher step inherits failure at any lower step. Offset or moving limits cannot exceed the centered limit.</p>
+<h3>Physics and pass criteria</h3>
+<p>Both engines used 1 ms physics, 200 Hz feedback, traction limits, drivetrain delay, backlash, voltage sag, deadband, slip and quantized, noisy sensors. Normalized nominal drive force was 0.36–1.30 times bare body weight in the standard draws and 0.36–0.52 in weak draws. The two ranges overlap.</p>
+<p class="small">A physical stop means pitch error or roll exceeded 35° or travel exceeded 3 m. A pass also required 10 s completion, travel within 0.75 m, and final-second RMS error within 2°, 0.06 m/s and 0.10 m. Fixed centered cargo sat at 0.55 or 1.85 times bare center height. Offset and sliding cargo sat at 1.18 times that height with a 0.14–0.30 height displacement.</p>
+<h3>Would an extra margin prevent stops?</h3>
+<p>As a follow-up, we subtracted 20 percentage points from each estimate and rescored the same sweep. This kept 8,642 starts with 4 stops in the reduced model and 300 starts with 3 stops in Gazebo. A flat margin still left failures. The firmware uses the original estimates.</p>
+</main><footer><span>UNO &nbsp; / &nbsp; 200 HZ &nbsp; / &nbsp; SIMULATION STUDY</span><b>26 DEC 2026 &nbsp; &nbsp; 04 / 05</b></footer></section><section id="p5"><header><b>TWO-WHEEL BALANCE &nbsp; / &nbsp; PAYLOAD CAPACITY</b><span>ARDUINO UNO</span></header><main><div class="label">05 &nbsp; / &nbsp; Implementation</div><h2>From calibration to a load check</h2>
+<p class="lead">The separate capacity sketch accepts the four-byte length candidate, measures both unloaded releases and returns that length plus two percentage bytes. Estimation runs after the motors are disarmed.</p>
+<table class=""><thead><tr><th>Uno build</th><th>Flash, B</th><th>Static RAM, B</th><th>Flash left, B</th></tr></thead><tbody><tr><td>Original serial calibration</td><td>31,336</td><td>673</td><td>920</td></tr><tr class="focus"><td>Capacity serial bench</td><td>22,982</td><td>261</td><td>9,274</td></tr><tr><td>Gated deployment harness</td><td>20,698</td><td>184</td><td>11,558</td></tr></tbody></table>
+<p class="small">Separate 16 MHz ATmega328P binaries, Arduino AVR Boards 1.8.8, avr-g++ 7.3. Static RAM excludes stack. The forest occupies 5,232 bytes of flash tables. Neither serial example drives a motor. Drivers, IMU fusion, watchdog and application code are additional.</p>
+<h3>Bench verification</h3>
+<p>Across 14,400 emulated capacity updates on six simulated chassis, every output and all six profile bytes per chassis matched the desktop implementation. Median time was 0.930 ms and the maximum observed was 2.354 ms in a 5 ms period, including the final export in the probe. Observed stack reached 425 bytes. This does not guarantee a deadline on hardware.</p>
+<p>A separate UART emulation replayed an entire two-release session, read back the capacity and tested a bad profile, wrong lean direction and timeout. The staged host implementation matched all 1,536 reduced-model qualification decisions and all 1,450 published limits.</p>
+<h3>Using the results</h3>
+<p><b>1 &nbsp; Measure.</b> Supply empty weight including wheels, battery and normal equipment. A prior length profile can be reused with fresh release checks. The original four bytes alone cannot reconstruct the two limits.</p>
+<p><b>2 &nbsp; Screen.</b> Select the known class and provide a measured or upper-bound payload weight. Reject unknown layouts, adverse conditions, invalid records and requests over the limit. Keep mechanical and thermal ratings independent.</p>
+<p><b>3 &nbsp; Verify.</b> Use a catch fixture, disarm between releases and approach any proposed limit gradually with the final battery, software and mounting geometry. Never treat a successful estimate as permission for unattended operation.</p>
+<div class="box"><b>Study scope.</b> 40,604 fresh evaluation trajectories and 10,672 additional repeat starts. The development set used 37,048 trajectories. Repeated trials are correlated. No physical robot was tested. The ZIP contains raw outcomes, paired decisions, code, profiles and reproduction instructions.</div>
+</main><footer><span>UNO &nbsp; / &nbsp; 200 HZ &nbsp; / &nbsp; SIMULATION STUDY</span><b>26 DEC 2026 &nbsp; &nbsp; 05 / 05</b></footer></section></body></html>

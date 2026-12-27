@@ -1,0 +1,24 @@
+{
+  "name": "adaptive",
+  "files": 14,
+  "samples": 28000,
+  "objectBytes": 272,
+  "stackObserved": 94,
+  "setupStackObserved": 368,
+  "medianUs": 2782.625,
+  "p99Us": 3461.8125,
+  "maxUs": 3561.875,
+  "discrepantOutputs": 0,
+  "maxAbsError": 0,
+  "overruns": {
+    "0": 0,
+    "500": 0,
+    "1000": 0,
+    "1500": 88,
+    "2000": 7026,
+    "2500": 28000,
+    "3000": 28000,
+    "3500": 28000,
+    "4000": 28000
+  }
+}
